@@ -2,8 +2,8 @@
   'use strict';
 
   // ===== Supabase Client Configuration (Publishable Key Only) =====
-  var SUPABASE_URL = 'https://merammayucqyhzvsbjqv.supabase.co';
-  var SUPABASE_ANON_KEY = 'sb_publishable_XodP0RrOzOuPnwOtHW4psA_e0_hzLq5';
+  var SUPABASE_URL = 'https://auynxgqslnlysvdtfnut.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_leOz7tFZvnG6x0_0TexlXg_ZCDF_pIn';
 
   var supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
