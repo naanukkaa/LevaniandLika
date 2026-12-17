@@ -24,16 +24,18 @@
 
 /* ===== VARIABLES ===== */
 :root {
-  --bg:        #f4efe6;
-  --bg-alt:    #ede8df;
-  --text:      #2c2018;
-  --text-soft: #8a7a6a;
-  --teal:      #6888a0;
-  --gold:      #c9a46a;
-  --gold-lt:   #a07840;
-  --border:    #d5ccc0;
-  --rule:      #c8bdb0;
+  --bg:        #f2f5f8; /* Crisp snow mist background */
+  --bg-alt:    #e6ecf2; /* Frosted ice card / section background */
+  --text:      #1e2936; /* Deep winter slate-navy (replaces warm brown) */
+  --text-soft: #5c6f82; /* Muted glacial grey-blue secondary text */
+  --teal:      #5b7f9e; /* Cool dusty slate blue (primary accent) */
+  --teal-lt:   #8faec9; /* Soft frosted periwinkle blue */
+  --gold:      #bfa37a; /* Pale champagne-ice gold (muted, cool-friendly) */
+  --gold-lt:   #d8c5a8; /* Frosted champagne highlight */
+  --border:    #cfd9e3; /* Crisp ice-grey border */
+  --rule:      #bcc9d6; /* Subtle frosted divider line */
 }
+
 
 /* — Georgian — */
 :root {
@@ -441,10 +443,10 @@ html {
 
 .h-date {
   font-size: 16px;
-  font-weight: 500;
-  color: #4d6a93;
+  font-weight: 600;
+  color: #2d4870;
   letter-spacing: 0.26em;
-  margin: 12px 0 24px;
+  margin: 42px 0 24px;
 }
 
 .h-subtitle {
@@ -454,14 +456,14 @@ html {
   letter-spacing: 0.02em;
   line-height: 1.6;
   margin-bottom: 12px;
-  padding: 0 30px;
+  padding: 50px 30px 0;
   min-height: 100px;
   text-shadow: 0 1px 8px rgba(255,255,255,0.85), 0 0 20px rgba(255,255,255,0.6);
 }
 
 .h-scroll {
   position: absolute;
-  bottom: 18%;
+  bottom: 10%;
   left: 50%;
   right: 50%;
   transform: translateX(-50%);
@@ -484,7 +486,7 @@ html {
 .scroll-label {
   font-size: 11px;
   letter-spacing: 0.15em;
-  color: #4d6a93;
+  color: #2d4870;
   font-weight: 400;
 }
 
@@ -666,8 +668,7 @@ body.lang-en .section-title {
   background-color: var(--bg);
   overflow-y: visible;
   overflow-x: clip;
-  position: relative;
-  padding-bottom: 6rem;
+  position: relative;;
 }
 
 .events-cards {
@@ -687,6 +688,7 @@ body.lang-en .section-title {
   align-items: center;
   gap: 0;
   overflow: hidden;
+  margin-bottom: 20px;
 }
 
 .event-card__img {
@@ -882,7 +884,6 @@ body.lang-en .thankyou-text {
 
 /* ===== COUNTDOWN ===== */
 .countdown {
-  margin-top: 5rem;
   border-bottom: 1px solid var(--border);
   position: relative;
   overflow: hidden;
@@ -898,12 +899,20 @@ body.lang-en .thankyou-text {
   opacity: 0.85;
 }
 
+.countdown-col--top {
+  top: 14%;
+  left: 0px;
+  width: 100%;
+  padding: 0;
+}
 .countdown-col--left {
   left: -85px;
+  top: 50%;
 }
 
 .countdown-col--right {
   right: -85px;
+  top: 50%;
   transform: translateY(-50%) scaleX(-1);
 }
 
