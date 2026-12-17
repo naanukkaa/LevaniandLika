@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ka" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ლიკა &amp; ლევანი — იპოვეთ თქვენი მაგიდა</title>
+  <link rel="icon" href="initials.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'DM Medea';
+      src: url('bpg_nino.otf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'DM Medea Display';
+      src: url('./MCh Ma Si Vardi Serif - Regular.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg:        #f2f5f8;
+      --bg-alt:    #e6ecf2;
+      --surface:   rgba(252, 249, 244, 0.92);
+      --text:      #1e2936;
+      --text-soft: #5c6f82;
+      --navy:      #2d4870;
+      --navy-h:    #3a5a88;
+      --teal:      #5b7f9e;
+      --gold:      #bfa37a;
+      --gold-lt:   #d8c5a8;
+      --border:    #cfd9e3;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      font-family: 'DM Medea', 'Noto Serif Georgian', serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(191, 163, 122, 0.16), transparent 46%),
+        radial-gradient(circle at 82% 88%, rgba(91, 127, 158, 0.16), transparent 46%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 18px 40px;
+      overflow-x: hidden;
+    }
+
+    body.lang-en {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Language Toggle */
+    .lang-wrap {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+    }
+
+    .lang-btn {
+      border: 1px solid rgba(200, 189, 176, 0.75);
+      background: rgba(252, 249, 244, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Main Card */
+    .finder-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .crest {
+      width: 96px;
+      margin: 0 auto 12px;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .title {
+      font-family: 'DM Medea Display', serif;
+      font-size: 32px;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    body.lang-en .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .estate-box {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 1.75rem;
+      padding: 28px 22px 26px;
+      box-shadow: 0 16px 40px rgba(30, 41, 54, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .estate-box::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(191, 163, 122, 0.3);
+      border-radius: 1.35rem;
+      pointer-events: none;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 18px;
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+
+    /* Search Form */
+    .search-form {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 0.95rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      text-align: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(191, 163, 122, 0.2);
+    }
+
+    .search-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fcfaf6;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(45, 72, 112, 0.2);
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .search-btn:hover:not(:disabled) {
+      background: var(--navy-h);
+    }
+
+    .search-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .search-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .status-msg {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    /* Result Cards */
+    .results-list {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .seat-card {
+      background: linear-gradient(165deg, #ffffff 0%, #f5efe4 100%);
+      border: 1px solid var(--gold-lt);
+      border-radius: 1.25rem;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(45, 72, 112, 0.08);
+      animation: cardReveal 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .seat-card__guest {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .seat-card__table {
+      display: inline-block;
+      font-family: 'DM Medea Display', serif;
+      font-size: 30px;
+      color: var(--navy);
+      padding: 6px 20px;
+      border-top: 1px solid rgba(191, 163, 122, 0.45);
+      border-bottom: 1px solid rgba(191, 163, 122, 0.45);
+      margin-bottom: 8px;
+    }
+
+    body.lang-en .seat-card__table {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .seat-card__seat {
+      font-size: 13.5px;
+      color: var(--teal);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .seat-card__mates {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(191, 163, 122, 0.45);
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    .seat-card__mates strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="finder-shell">
+    <img class="crest" src="initials.png" alt="L &amp; L" onerror="this.style.display='none'">
+    <p class="eyebrow" data-ka="23 იანვარი 2027 • კრისტალ ჰოლი" data-en="23 January 2027 • Crystal Hall">23 იანვარი 2027 • კრისტალ ჰოლი</p>
+    <h1 class="title" data-ka="ლიკა &amp; ლევანი" data-en="Lika &amp; Levani">ლიკა &amp; ლევანი</h1>
+
+    <section>
+      <p class="subtitle" data-ka="შეიყვანეთ თქვენი სახელი ან გვარი და იპოვეთ თქვენი მაგიდა" data-en="Enter your first or last name to find your table">
+        შეიყვანეთ თქვენი სახელი ან გვარი და იპოვეთ თქვენი მაგიდა
+      </p>
+
+      <div class="estate-box">
+        <div class="ornament" aria-hidden="true">❧</div>
+
+        <form id="search-form" class="search-form" novalidate>
+          <input
+            type="search"
+            id="guest-query"
+            class="search-input"
+            autocomplete="off"
+            placeholder="მაგ: ნინო გიორგაძე"
+            data-ph-ka="მაგ: ნინო გიორგაძე"
+            data-ph-en="e.g. Nino Giorgadze"
+          >
+          <button type="submit" id="search-btn" class="search-btn" data-ka="მაგიდის მოძებნა" data-en="Find My Table">
+            მაგიდის მოძებნა
+          </button>
+        </form>
+
+        <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+        <div id="results-list" class="results-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var SUPABASE_URL = 'https://auynxgqslnlysvdtfnut.supabase.co';
+      var SUPABASE_ANON_KEY = 'sb_publishable_leOz7tFZvnG6x0_0TexlXg_ZCDF_pIn';
+
+      var sb = (window.supabase && typeof window.supabase.createClient === 'function')
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: { persistSession: false, autoRefreshToken: false }
+          })
+        : null;
+
+      var searchForm  = document.getElementById('search-form');
+      var queryInput  = document.getElementById('guest-query');
+      var searchBtn   = document.getElementById('search-btn');
+      var statusMsg   = document.getElementById('status-msg');
+      var resultsList = document.getElementById('results-list');
+      var langBtn     = document.getElementById('lang-btn');
+
+      var lang = localStorage.getItem('lang') || 'ka';
+      var lastResults = [];
+
+      var MSG = {
+        ka: {
+          searching: 'მიმდინარეობს ძიება...',
+          short: 'გთხოვთ შეიყვანოთ მინიმუმ 2 სიმბოლო.',
+          empty: 'სახელი ვერ მოიძებნა. სცადეთ მხოლოდ სახელი ან გვარი.',
+          error: 'ძიება ვერ მოხერხდა. სცადეთ თავიდან.',
+          seat: 'სკამი #',
+          mates: 'თქვენს მაგიდასთან:'
+        },
+        en: {
+          searching: 'Searching...',
+          short: 'Please enter at least 2 characters.',
+          empty: 'Name not found. Try searching by first or last name only.',
+          error: 'Search failed. Please try again.',
+          seat: 'Seat #',
+          mates: 'At your table:'
+        }
+      };
+
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.body.classList.toggle('lang-en', lang === 'en');
+        document.querySelectorAll('[data-ka], [data-en]').forEach(function (el) {
+          el.textContent = lang === 'en' ? el.dataset.en : el.dataset.ka;
+        });
+        if (queryInput) {
+          queryInput.placeholder = lang === 'en' ? queryInput.dataset.phEn : queryInput.dataset.phKa;
+        }
+        if (langBtn) {
+          langBtn.textContent = lang === 'ka' ? '🇬🇧 EN' : '🇬🇪 ქართ';
+        }
+        if (lastResults.length) renderResults(lastResults);
+      }
+
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          lang = lang === 'ka' ? 'en' : 'ka';
+          localStorage.setItem('lang', lang);
+          applyLang();
+        });
+      }
+
+      function renderResults(items) {
+        resultsList.innerHTML = '';
+        items.forEach(function (item) {
+          var card = document.createElement('article');
+          card.className = 'seat-card';
+
+          var guest = document.createElement('div');
+          guest.className = 'seat-card__guest';
+          guest.textContent = item.guest_name;
+
+          var table = document.createElement('div');
+          table.className = 'seat-card__table';
+          table.textContent = item.table_label;
+
+          var seat = document.createElement('div');
+          seat.className = 'seat-card__seat';
+          seat.textContent = MSG[lang].seat + item.seat_index;
+
+          card.appendChild(guest);
+          card.appendChild(table);
+          card.appendChild(seat);
+
+          if (Array.isArray(item.tablemates) && item.tablemates.length > 0) {
+            var mates = document.createElement('div');
+            mates.className = 'seat-card__mates';
+
+            var strong = document.createElement('strong');
+            strong.textContent = MSG[lang].mates;
+
+            var names = document.createElement('span');
+            names.textContent = item.tablemates.join(', ');
+
+            mates.appendChild(strong);
+            mates.appendChild(names);
+            card.appendChild(mates);
+          }
+
+          resultsList.appendChild(card);
+        });
+      }
+
+      async function runSearch() {
+        var q = queryInput.value.trim();
+        resultsList.innerHTML = '';
+        lastResults = [];
+
+        if (q.length < 2) {
+          statusMsg.textContent = MSG[lang].short;
+          return;
+        }
+
+        if (!sb) {
+          statusMsg.textContent = MSG[lang].error;
+          return;
+        }
+
+        searchBtn.disabled = true;
+        statusMsg.textContent = MSG[lang].searching;
+
+        try {
+          var res = await sb.rpc('find_guest_seat', { p_query: q });
+          if (res.error) throw res.error;
+
+          var items = Array.isArray(res.data) ? res.data : [];
+          lastResults = items;
+
+          if (items.length === 0) {
+            statusMsg.textContent = MSG[lang].empty;
+            return;
+          }
+
+          statusMsg.textContent = '';
+          renderResults(items);
+        } catch (err) {
+          console.error(err);
+          statusMsg.textContent = MSG[lang].error;
+        } finally {
+          searchBtn.disabled = false;
+        }
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          runSearch();
+        });
+      }
+
+      applyLang();
+
+      // ===== Winter Snow Animation =====
+      if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var canvas = document.getElementById('snow-canvas');
+        var ctx = canvas.getContext('2d');
+        var w = 0, h = 0;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resize() {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        var flakes = [];
+        function makeFlake(randomY) {
+          var crystal = Math.random() < 0.45;
+          return {
+            crystal: crystal,
+            x: Math.random() * w,
+            y: randomY ? Math.random() * h : -15,
+            size: crystal ? (5 + Math.random() * 6) : (2.5 + Math.random() * 4.5),
+            vy: 0.4 + Math.random() * 0.75,
+            sway: 0.25 + Math.random() * 0.6,
+            swaySpeed: 0.01 + Math.random() * 0.014,
+            phase: Math.random() * Math.PI * 2,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.016,
+            alpha: 0.4 + Math.random() * 0.4
+          };
+        }
+
+        for (var i = 0; i < 42; i++) flakes.push(makeFlake(true));
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          for (var j = 0; j < flakes.length; j++) {
+            var f = flakes[j];
+            f.phase += f.swaySpeed;
+            f.y += f.vy;
+            f.x += Math.sin(f.phase) * f.sway;
+            f.angle += f.spin;
+            if (f.y > h + 20) flakes[j] = makeFlake(false);
+
+            if (f.crystal) {
+              ctx.save();
+              ctx.translate(f.x, f.y);
+              ctx.rotate(f.angle);
+              ctx.strokeStyle = 'rgba(175, 198, 224, ' + f.alpha + ')';
+              ctx.lineWidth = Math.max(0.8, f.size * 0.11);
+              ctx.lineCap = 'round';
+              for (var a = 0; a < 6; a++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -f.size);
+                ctx.moveTo(0, -f.size * 0.55);
+                ctx.lineTo(-f.size * 0.22, -f.size * 0.74);
+                ctx.moveTo(0, -f.size * 0.55);
+                ctx.lineTo(f.size * 0.22, -f.size * 0.74);
+                ctx.stroke();
+              }
+              ctx.restore();
+            } else {
+              var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.size);
+              g.addColorStop(0, 'rgba(255, 255, 255, ' + f.alpha + ')');
+              g.addColorStop(1, 'rgba(220, 232, 245, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+</body>
+</html>

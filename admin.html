@@ -98,6 +98,12 @@
           <span class="nav-item__text">შეტყობინებები</span>
           <span class="nav-item__badge nav-item__badge--accent" id="nav-unread-count" hidden>0</span>
         </button>
+
+        <button type="button" class="nav-item" data-view="seating">
+          <span class="nav-item__icon" aria-hidden="true">◎</span>
+          <span class="nav-item__text">დარბაზის განლაგება</span>
+        </button>
+
       </nav>
 
       <div class="sidebar__footer">
@@ -353,6 +359,81 @@
           </div>
         </section>
 
+                <!-- VIEW 5: SEATING PLAN (დარბაზის განლაგება) -->
+        <section id="view-seating" class="view-section" hidden>
+          <div class="panel seating-panel">
+                        <div class="seating-toolbar no-print">
+              <div class="seating-toolbar__rows">
+                <div class="seating-toolbar__group">
+                  <span class="seating-toolbar__label">მაგიდები:</span>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="round">◯ მრგვალი</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="rect">▭ მართკუთხა</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="banquet">▬ საბანკეტო</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="main">━ მთავარი მაგიდა</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="couple">♡ ნეფე-დედოფალი</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="chair">◎ სკამი</button>
+                </div>
+
+                <div class="seating-toolbar__group">
+                  <span class="seating-toolbar__label">დარბაზი:</span>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="stage">🎤 სცენა</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="dj">🎧 DJ</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="dancefloor">✦ საცეკვაო მოედანი</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="entrance">🚪 შესასვლელი/გასასვლელი</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="zone">▢ ზონა</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-add-item="circle">◌ წრე</button>
+                </div>
+              </div>
+
+              <button type="button" id="seating-print-btn" class="btn btn--primary btn--sm">🖨 ბეჭდვა</button>
+            </div>
+
+
+            <!-- Selected Item Inspector -->
+            <div id="seating-inspector" class="seating-inspector no-print" hidden>
+              <div class="seating-inspector__fields">
+                <label class="seating-inspector__label">
+                  სახელი:
+                  <input type="text" id="insp-label" class="form-input form-input--sm">
+                </label>
+                <label class="seating-inspector__label" id="insp-seats-wrap">
+                  სკამები:
+                  <input type="number" id="insp-seats" class="form-input form-input--sm" min="1" max="24" style="width:76px">
+                </label>
+              </div>
+              <div class="seating-inspector__actions">
+                <button type="button" id="insp-rotate" class="btn btn--outline btn--sm">↻ მობრუნება</button>
+                <button type="button" id="insp-delete" class="btn btn--danger btn--sm">წაშლა</button>
+              </div>
+            </div>
+
+            <div class="seating-workspace">
+              <!-- Left Guest List (Search + Drag & Drop) -->
+              <aside class="seating-guests no-print">
+                <div class="seating-guests__head">
+                  <h4>სტუმრები</h4>
+                  <span id="seating-guests-stat" class="tag tag--rsvp">0 / 0</span>
+                </div>
+                <input type="search" id="seating-guest-search" class="form-input form-input--sm" placeholder="მოძებნეთ სტუმარი...">
+                <p class="seating-guests__hint">გადაათრიეთ სტუმარი სკამზე ან დააწკაპუნეთ სკამს.</p>
+                <div id="seating-guests-list" class="seating-guests__list"></div>
+              </aside>
+
+              <!-- Floorplan Canvas -->
+              <div class="seating-stage">
+                <div class="seating-print-title">ლიკა &amp; ლევანი — დარბაზის განლაგება</div>
+                <div id="seating-canvas" class="seating-canvas"></div>
+              </div>
+            </div>
+
+            <!-- Printable Georgian Table-by-Table Summary -->
+            <div class="seating-summary">
+              <h3 class="panel__title">მაგიდების მიხედვით სტუმრების სია</h3>
+              <div id="seating-summary-list" class="seating-summary__list"></div>
+            </div>
+          </div>
+        </section>
+
         <!-- VIEW 4: FULL NOTIFICATIONS PAGE -->
         <section id="view-notifications" class="view-section" hidden>
           <div class="panel">
@@ -433,7 +514,35 @@
   <!-- Live Toast Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
+    <!-- Seat Assignment Modal -->
+  <div id="seat-modal-backdrop" class="modal-backdrop" hidden></div>
+  <div id="seat-modal" class="modal modal--sm" role="dialog" aria-modal="true" hidden>
+    <div class="modal__header">
+      <div>
+        <p class="modal__eyebrow" id="seat-modal-table">—</p>
+        <h3 class="modal__title" id="seat-modal-title">სკამი #1</h3>
+      </div>
+      <button type="button" id="seat-modal-close" class="icon-close" aria-label="დახურვა">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="form-group" style="margin-bottom:14px;">
+        <label class="form-label" for="seat-guest-select">აირჩიეთ დადასტურებული სტუმარი</label>
+        <select id="seat-guest-select" class="form-select"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="seat-manual-name">ან ჩაწერეთ სახელი ხელით</label>
+        <input type="text" id="seat-manual-name" class="form-input" placeholder="მაგ: ნინო გიორგაძე">
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button type="button" id="seat-clear-btn" class="btn btn--ghost" style="color:var(--danger);margin-right:auto;" hidden>გათავისუფლება</button>
+      <button type="button" id="seat-cancel-btn" class="btn btn--outline">გაუქმება</button>
+      <button type="button" id="seat-save-btn" class="btn btn--primary">შენახვა</button>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="admin.js"></script>
+  <script src="seating.js"></script>
 </body>
 </html>

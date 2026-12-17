@@ -2,6 +2,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
 (function () {
+  'use strict';
 
   var langToggle    = document.getElementById('lang-toggle');
   var langSwitch    = document.getElementById('lang-switch');
@@ -21,6 +22,8 @@ window.scrollTo(0, 0);
 
   // ===== Language System =====
 
+  var publishedWishes = [];
+
   function setLanguage(lang) {
     document.querySelectorAll('[data-ka], [data-en]').forEach(function (el) {
       el.textContent = lang === 'en'
@@ -33,6 +36,9 @@ window.scrollTo(0, 0);
     if (langSwitch) {
       langSwitch.classList.toggle('lang-en', lang === 'en');
       langSwitch.setAttribute('aria-checked', lang === 'en' ? 'true' : 'false');
+    }
+    if (publishedWishes.length > 0) {
+      renderWishesWall();
     }
   }
 
@@ -119,6 +125,7 @@ window.scrollTo(0, 0);
         if (langToggle) langToggle.classList.add('visible');
         if (musicToggle) musicToggle.classList.add('visible');
         if (petalsLayer) petalsLayer.classList.add('visible');
+        startSnow();
       }, 500);
     }
   }
@@ -209,8 +216,8 @@ window.scrollTo(0, 0);
 
   // ===== Supabase Client Setup (Publishable Key Only) =====
 
-  var SUPABASE_URL = 'https://merammayucqyhzvsbjqv.supabase.co';
-  var SUPABASE_ANON_KEY = 'sb_publishable_XodP0RrOzOuPnwOtHW4psA_e0_hzLq5';
+  var SUPABASE_URL = 'https://auynxgqslnlysvdtfnut.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_leOz7tFZvnG6x0_0TexlXg_ZCDF_pIn';
 
   var supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -280,7 +287,6 @@ window.scrollTo(0, 0);
   var rsvpSurnameError   = document.getElementById('rsvp-surname-error');
   var rsvpCountError     = document.getElementById('rsvp-count-error');
 
-  // Stateful storage for accompanying guests so changing count preserves typed values
   var additionalGuestsState = [];
   var isSubmittingRsvp = false;
   var rsvpSubmitted = false;
@@ -567,7 +573,7 @@ window.scrollTo(0, 0);
     });
   }
 
-  // ===== Wedding Wishes — სურვილები =====
+  // ===== Wedding Wishes — სურვილები (String Lights Wall + Modal) =====
 
   var wishesForm        = document.getElementById('wishes-form');
   var wishNameInput     = document.getElementById('wish-name');
@@ -581,35 +587,171 @@ window.scrollTo(0, 0);
   var wishesLoading     = document.getElementById('wishes-loading');
   var wishesEmpty       = document.getElementById('wishes-empty');
 
+  var wishModal         = document.getElementById('wish-modal');
+  var wishModalBackdrop = document.getElementById('wish-modal-backdrop');
+  var wishModalClose    = document.getElementById('wish-modal-close');
+  var wishModalMessage  = document.getElementById('wish-modal-message');
+  var wishModalAuthor   = document.getElementById('wish-modal-author');
+  var wishModalDate     = document.getElementById('wish-modal-date');
+
   var isSubmittingWish = false;
+  function openWishModal(wish) {
+    if (!wishModal || !wishModalBackdrop) return;
+    if (wishModalMessage) wishModalMessage.textContent = wish.message || '';
+    if (wishModalAuthor)  wishModalAuthor.textContent  = wish.first_name || '';
+    if (wishModalDate)    wishModalDate.textContent    = formatGeorgianDate(wish.created_at);
+    if (wishesList)       wishesList.classList.add('is-paused');
+    wishModal.hidden = false;
+    wishModalBackdrop.hidden = false;
+  }
 
-  // Safe DOM builder for wish cards (never uses innerHTML for user content)
-  function createWishCardElement(wish) {
-    var card = document.createElement('article');
-    card.className = 'wish-card';
+  function closeWishModal() {
+    if (wishModal) wishModal.hidden = true;
+    if (wishModalBackdrop) wishModalBackdrop.hidden = true;
+    if (wishesList) wishesList.classList.remove('is-paused');
+  }
 
-    var body = document.createElement('p');
-    body.className = 'wish-card__message';
-    body.textContent = wish.message || '';
+  function createHangingCard(wish, hintLabel) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wish-hanging-card';
 
-    var footer = document.createElement('div');
-    footer.className = 'wish-card__footer';
+    var orn = document.createElement('span');
+    orn.className = 'wish-hanging-card__ornament';
+    orn.setAttribute('aria-hidden', 'true');
+    orn.textContent = '✦';
 
-    var author = document.createElement('span');
-    author.className = 'wish-card__author';
-    author.textContent = wish.first_name || '';
+    var nameEl = document.createElement('span');
+    nameEl.className = 'wish-hanging-card__name';
+    nameEl.textContent = wish.first_name || '';
 
-    var dateEl = document.createElement('span');
-    dateEl.className = 'wish-card__date';
-    dateEl.textContent = formatGeorgianDate(wish.created_at);
+    var hint = document.createElement('span');
+    hint.className = 'wish-hanging-card__hint';
+    hint.textContent = hintLabel;
 
-    footer.appendChild(author);
-    footer.appendChild(dateEl);
+    btn.appendChild(orn);
+    btn.appendChild(nameEl);
+    btn.appendChild(hint);
 
-    card.appendChild(body);
-    card.appendChild(footer);
+    btn.addEventListener('click', function () {
+      openWishModal(wish);
+    });
 
-    return card;
+    return btn;
+  }
+
+  function buildMarqueeHalf(rowWishes, hintLabel) {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < rowWishes.length; i += 3) {
+      var chunk = rowWishes.slice(i, i + 3);
+      var seg = document.createElement('div');
+      seg.className = 'wish-marquee-segment';
+      seg.appendChild(createStringSvg());
+
+      var cardsWrap = document.createElement('div');
+      cardsWrap.className = 'wish-string-cards';
+      chunk.forEach(function (wish) {
+        cardsWrap.appendChild(createHangingCard(wish, hintLabel));
+      });
+
+      seg.appendChild(cardsWrap);
+      frag.appendChild(seg);
+    }
+    return frag;
+  }
+
+  function renderWishesWall() {
+    if (!wishesList) return;
+    wishesList.innerHTML = '';
+
+    if (publishedWishes.length === 0) {
+      if (wishesEmpty) wishesEmpty.hidden = false;
+      return;
+    }
+
+    if (wishesEmpty) wishesEmpty.hidden = true;
+
+    var hintLabel = document.body.classList.contains('lang-en') ? 'Read' : 'წაკითხვა';
+
+    // Static 1–3 rows when 9 or fewer wishes
+    if (publishedWishes.length <= 9) {
+      for (var i = 0; i < publishedWishes.length; i += 3) {
+        var chunk = publishedWishes.slice(i, i + 3);
+        var row = document.createElement('div');
+        row.className = 'wish-string-row';
+        row.appendChild(createStringSvg());
+
+        var cardsWrap = document.createElement('div');
+        cardsWrap.className = 'wish-string-cards';
+        chunk.forEach(function (wish) {
+          cardsWrap.appendChild(createHangingCard(wish, hintLabel));
+        });
+
+        row.appendChild(cardsWrap);
+        wishesList.appendChild(row);
+      }
+      return;
+    }
+
+    // 10+ wishes: distribute across 3 continuous scrolling string rows
+    var rows = [[], [], []];
+    publishedWishes.forEach(function (wish, idx) {
+      rows[idx % 3].push(wish);
+    });
+
+    rows.forEach(function (rowWishes, rowIdx) {
+      var row = document.createElement('div');
+      row.className = 'wish-string-row wish-string-row--marquee' +
+        (rowIdx === 1 ? ' wish-string-row--reverse' : '');
+
+      var track = document.createElement('div');
+      track.className = 'wish-marquee-track';
+
+      // Keep speed consistent regardless of how many wishes are in the row
+      var segments = Math.ceil(rowWishes.length / 3);
+      track.style.setProperty('--marquee-dur', (segments * 16 + rowIdx * 3) + 's');
+
+      // Duplicate segments once for a seamless infinite loop
+      track.appendChild(buildMarqueeHalf(rowWishes, hintLabel));
+      track.appendChild(buildMarqueeHalf(rowWishes, hintLabel));
+
+      row.appendChild(track);
+      wishesList.appendChild(row);
+    });
+  }
+
+  if (wishModalClose) wishModalClose.addEventListener('click', closeWishModal);
+  if (wishModalBackdrop) wishModalBackdrop.addEventListener('click', closeWishModal);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && wishModal && !wishModal.hidden) closeWishModal();
+  });
+
+  function createStringSvg() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'wish-string-svg');
+    svg.setAttribute('viewBox', '0 0 300 60');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+
+    var wire = document.createElementNS(ns, 'path');
+    wire.setAttribute('class', 'wish-string-wire');
+    wire.setAttribute('d', 'M 0,10 Q 150,48 300,10');
+    svg.appendChild(wire);
+
+    var bulbCoords = [
+      [18, 14], [62, 22], [108, 27], [150, 29], [192, 27], [238, 22], [282, 14]
+    ];
+    bulbCoords.forEach(function (pt) {
+      var c = document.createElementNS(ns, 'circle');
+      c.setAttribute('class', 'wish-bulb');
+      c.setAttribute('cx', pt[0]);
+      c.setAttribute('cy', pt[1]);
+      c.setAttribute('r', '3.2');
+      svg.appendChild(c);
+    });
+
+    return svg;
   }
 
   async function loadPublishedWishes() {
@@ -628,21 +770,9 @@ window.scrollTo(0, 0);
 
       if (res.error) throw res.error;
 
-      var items = res.data || [];
+      publishedWishes = res.data || [];
       if (wishesLoading) wishesLoading.hidden = true;
-
-      wishesList.innerHTML = '';
-      if (items.length === 0) {
-        if (wishesEmpty) wishesEmpty.hidden = false;
-        return;
-      }
-
-      if (wishesEmpty) wishesEmpty.hidden = true;
-      items.forEach(function (wish, index) {
-        var card = createWishCardElement(wish);
-        card.style.animationDelay = Math.min(index * 0.06, 0.42) + 's';
-        wishesList.appendChild(card);
-      });
+      renderWishesWall();
     } catch (err) {
       if (wishesLoading) wishesLoading.hidden = true;
       if (wishesEmpty) {
@@ -726,11 +856,8 @@ window.scrollTo(0, 0);
           created_at: new Date().toISOString()
         };
 
-        if (wishesEmpty) wishesEmpty.hidden = true;
-        if (wishesList) {
-          var newCard = createWishCardElement(savedWish);
-          wishesList.insertBefore(newCard, wishesList.firstChild);
-        }
+        publishedWishes.unshift(savedWish);
+        renderWishesWall();
 
         wishesForm.reset();
         if (wishCharCount) wishCharCount.textContent = '0 / 500';
@@ -794,33 +921,144 @@ window.scrollTo(0, 0);
     revealEls.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // ===== Falling Petals =====
-  if (petalsLayer) {
-    var petalSrcs  = ['pettle1.png', 'pettle2.png', 'pettle3.png'];
-    var petalAnims = ['petalFallA', 'petalFallB', 'petalFallC'];
-    var PETAL_COUNT = 6;
-    var heroEl = document.querySelector('.hero');
-    var siteEl = document.getElementById('site');
-    var heroH  = heroEl ? heroEl.offsetHeight : window.innerHeight;
-    var siteH  = siteEl ? siteEl.offsetHeight : (document.body.scrollHeight || 3000);
-    var zoneH  = Math.max(siteH - heroH, window.innerHeight);
-    for (var pi = 0; pi < PETAL_COUNT; pi++) {
-      var pel   = document.createElement('img');
-      pel.className = 'petal';
-      pel.src   = petalSrcs[pi % petalSrcs.length];
-      pel.alt   = '';
-      var pSize  = 44 + Math.floor(Math.random() * 28);
-      var pLeft  = (pi / PETAL_COUNT) * 94 + 3 + (Math.random() - 0.5) * 8;
-      pLeft = Math.max(3, Math.min(90, pLeft));
-      var pDur   = 14 + Math.random() * 8;
-      var pDelay = -(Math.random() * pDur);
-      var pAnim  = petalAnims[pi % petalAnims.length];
-      var topFrac = (pi + 0.5 + (Math.random() - 0.5) * 0.7) / PETAL_COUNT;
-      topFrac = Math.max(0, Math.min(0.95, topFrac));
-      var topPx = heroH + topFrac * zoneH;
-      pel.style.cssText = 'width:' + pSize + 'px;left:' + pLeft.toFixed(1) + '%;top:' + Math.round(topPx) + 'px;animation:' + pAnim + ' ' + pDur.toFixed(1) + 's ease-in-out infinite ' + pDelay.toFixed(1) + 's';
-      petalsLayer.appendChild(pel);
+  // ===== Winter Snow Effect (Crystalline Snowflakes + Soft Fading Bokeh) =====
+
+  var snowStarted = false;
+
+  function startSnow() {
+    if (snowStarted) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    snowStarted = true;
+
+    var canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;';
+    (petalsLayer || document.body).appendChild(canvas);
+
+    var ctx = canvas.getContext('2d');
+    var width = 0;
+    var height = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    // 22 crystalline flakes + 32 soft-edged bokeh snow particles
+    var FLAKE_COUNT = 54;
+    var flakes = [];
+
+    function createFlake(randomY) {
+      var isCrystal = Math.random() < 0.42;
+      return {
+        isCrystal: isCrystal,
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -(10 + Math.random() * 40),
+        size: isCrystal ? (5 + Math.random() * 6.5) : (2.5 + Math.random() * 5),
+        speedY: isCrystal ? (0.45 + Math.random() * 0.75) : (0.35 + Math.random() * 0.9),
+        swayAmp: 0.25 + Math.random() * 0.65,
+        swaySpeed: 0.008 + Math.random() * 0.015,
+        phase: Math.random() * Math.PI * 2,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.018,
+        alpha: isCrystal ? (0.45 + Math.random() * 0.4) : (0.35 + Math.random() * 0.45)
+      };
+    }
+
+    for (var i = 0; i < FLAKE_COUNT; i++) {
+      flakes.push(createFlake(true));
+    }
+
+    function drawCrystal(f) {
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.angle);
+      ctx.strokeStyle = 'rgba(255, 255, 255, ' + f.alpha + ')';
+      ctx.lineWidth = Math.max(0.8, f.size * 0.11);
+      ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgb(255, 255, 255)';
+      ctx.shadowBlur = 3;
+
+      var r = f.size;
+      for (var arm = 0; arm < 6; arm++) {
+        ctx.rotate(Math.PI / 3);
+        // Main branch
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -r);
+        ctx.stroke();
+
+        // Side chevrons
+        var b1 = r * 0.55;
+        var bLen = r * 0.28;
+        ctx.beginPath();
+        ctx.moveTo(0, -b1);
+        ctx.lineTo(-bLen * 0.75, -(b1 + bLen * 0.65));
+        ctx.moveTo(0, -b1);
+        ctx.lineTo(bLen * 0.75, -(b1 + bLen * 0.65));
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawSoftBokeh(f) {
+      var grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.size);
+      grad.addColorStop(0, 'rgba(255, 255, 255, ' + f.alpha + ')');
+      grad.addColorStop(0.45, 'rgba(225, 236, 248, ' + (f.alpha * 0.55) + ')');
+      grad.addColorStop(1, 'rgba(225, 236, 248, 0)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    var rafId = null;
+
+    function tick() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (var j = 0; j < flakes.length; j++) {
+        var f = flakes[j];
+        f.phase += f.swaySpeed;
+        f.y += f.speedY;
+        f.x += Math.sin(f.phase) * f.swayAmp;
+        f.angle += f.spin;
+
+        if (f.y > height + 20) {
+          flakes[j] = createFlake(false);
+        } else if (f.x < -20) {
+          f.x = width + 15;
+        } else if (f.x > width + 20) {
+          f.x = -15;
+        }
+
+        if (f.isCrystal) {
+          drawCrystal(f);
+        } else {
+          drawSoftBokeh(f);
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    });
+
+    rafId = requestAnimationFrame(tick);
   }
 
 }());
