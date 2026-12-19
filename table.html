@@ -64,7 +64,7 @@
     }
 
     body.lang-en { font-family: 'Cormorant Garamond', serif; }
-    body.is-fs-open { overflow: hidden; }
+    body.is-map-open { overflow: hidden; }
     [hidden] { display: none !important; }
 
     #snow-canvas {
@@ -83,6 +83,8 @@
       z-index: 20;
     }
 
+    body.is-map-open .lang-wrap { display: none; }
+
     .lang-btn {
       border: 1px solid rgba(200, 189, 176, 0.75);
       background: rgba(252, 249, 244, 0.9);
@@ -100,7 +102,7 @@
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 580px;
+      max-width: 480px;
       text-align: center;
       animation: fadeUp 0.65s ease forwards;
     }
@@ -246,7 +248,7 @@
 
     @keyframes cardReveal {
       from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
+      to   { opacity: 1; transform: none; }
     }
 
     .seat-card__guest {
@@ -292,178 +294,102 @@
       margin-bottom: 3px;
     }
 
-    /* ===== ARCHITECTURAL FLOORPLAN CARD ===== */
-    .plan-section {
-      margin-top: 22px;
-      animation: fadeUp 0.5s ease forwards;
+    /* Open Full Sideways Map Button (below search section) */
+    .open-map-btn {
+      margin-top: 16px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(252, 249, 244, 0.94);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(30, 41, 54, 0.06);
+      transition: background-color 0.2s ease, transform 0.12s ease;
     }
 
-    .plan-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 1.5rem;
-      padding: 18px 14px 16px;
-      box-shadow: 0 14px 36px rgba(30, 41, 54, 0.06);
-    }
+    .open-map-btn:hover { background: #fff; }
+    .open-map-btn:active { transform: scale(0.985); }
 
-    body.is-fs-open .lang-wrap {
-      display: none;
-    }
-
-    /* True Fullscreen Mode */
-    .plan-card.is-fullscreen {
+    /* ===== FULL-SCREEN SIDEWAYS HALL OVERLAY ===== */
+    .sideways-overlay {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100dvh;
-      z-index: 90;
-      border-radius: 0;
-      border: none;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
+      z-index: 100;
       background: #faf8f4;
-    }
-
-    /* 90-degree rotated fullscreen (for guests with rotation lock on) */
-    .plan-card.is-fullscreen.is-rotated {
-      top: 50%;
-      left: 50%;
-      width: 100dvh;
-      height: 100vw;
-      transform: translate(-50%, -50%) rotate(90deg);
-    }
-
-    .plan-card.is-fullscreen .plan-map-wrap {
-      flex: 1;
       display: flex;
       flex-direction: column;
-      min-height: 0;
+      overflow: hidden;
     }
 
-    .plan-card.is-fullscreen .plan-viewport {
-      flex: 1;
-      height: auto !important;
+    /* Automatically flip sideways when phone is held vertically */
+    @media (orientation: portrait) {
+      .sideways-overlay {
+        top: 50%;
+        left: 50%;
+        width: 100dvh;
+        height: 100vw;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
     }
 
-
-    .plan-top {
+    .sideways-bar {
+      flex-shrink: 0;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 0 4px 12px;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #fcfaf6;
+      border-bottom: 1px solid var(--border);
     }
 
-    .plan-title {
+    .sideways-bar__left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sideways-bar__title {
       font-family: 'DM Medea Display', serif;
       font-size: 20px;
       color: var(--navy);
-      text-align: left;
+      white-space: nowrap;
     }
 
-    .plan-hint {
+    .sideways-bar__hint {
       font-size: 12px;
       color: var(--text-soft);
-      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .plan-controls {
+    .sideways-bar__actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .view-switch {
-      display: inline-flex;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .view-switch__btn {
-      border: none;
-      background: transparent;
-      color: var(--text-soft);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .view-switch__btn.is-active {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: 0 2px 6px rgba(30, 41, 54, 0.08);
-    }
-
-    .fs-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .fs-btn:hover { border-color: var(--gold); }
-
-    /* Portrait Rotate Hint */
-    .rotate-hint {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 10px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(45, 72, 112, 0.06);
-      color: var(--navy);
-      font-size: 12px;
-    }
-
-    @media (orientation: landscape), (min-width: 700px) {
-      .rotate-hint { display: none; }
-    }
-
-    /* Map Viewport + Floating Zoom */
-    .plan-map-wrap {
-      position: relative;
-    }
-
-    .plan-zoom-bar {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      z-index: 15;
-      display: flex;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px;
-      box-shadow: 0 4px 14px rgba(30, 41, 54, 0.1);
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .zoom-btn {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      border: none;
-      background: transparent;
+      border: 1px solid var(--border);
+      background: #fff;
       color: var(--navy);
       font-size: 15px;
       font-weight: 700;
@@ -473,15 +399,29 @@
       justify-content: center;
     }
 
-    .zoom-btn:hover { background: var(--bg-alt); }
+    .close-map-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 4px;
+    }
 
     .plan-viewport {
       position: relative;
+      flex: 1;
       width: 100%;
+      min-height: 0;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      border-radius: 1.1rem;
-      border: 1px solid rgba(191, 163, 122, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background-color: #faf8f4;
       background-image:
         linear-gradient(to right, rgba(45, 72, 112, 0.04) 1px, transparent 1px),
@@ -491,7 +431,7 @@
 
     .plan-canvas-sizer {
       position: relative;
-      margin: 0 auto;
+      flex-shrink: 0;
     }
 
     .plan-canvas {
@@ -521,13 +461,10 @@
       text-align: center;
       padding: 8px;
       cursor: pointer;
-      box-shadow:
-        0 6px 16px rgba(30, 41, 54, 0.1),
-        0 1px 3px rgba(30, 41, 54, 0.08);
+      box-shadow: 0 6px 16px rgba(30, 41, 54, 0.1), 0 1px 3px rgba(30, 41, 54, 0.08);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Inner linen tablecloth stitching ring */
     .fp-table::after {
       content: '';
       position: absolute;
@@ -542,12 +479,7 @@
       box-shadow: 0 10px 22px rgba(45, 72, 112, 0.18);
     }
 
-    .fp-item--round .fp-table {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-    }
-
+    .fp-item--round .fp-table { width: 112px; height: 112px; border-radius: 50%; }
     .fp-item--rect .fp-table { height: 70px; border-radius: 10px; }
     .fp-item--banquet .fp-table { height: 62px; border-radius: 8px; }
 
@@ -559,7 +491,7 @@
       background: linear-gradient(160deg, #fffdf9, #f2e6d0);
     }
 
-    /* Highlighted Guest's Own Table (Editorial Deep Navy + Gold) */
+    /* Highlighted Guest's Own Table */
     .fp-item.is-my-table { z-index: 8; }
 
     .fp-item.is-my-table .fp-table {
@@ -568,10 +500,7 @@
       box-shadow: 0 10px 26px rgba(45, 72, 112, 0.35);
     }
 
-    .fp-item.is-my-table .fp-table::after {
-      border-color: rgba(216, 197, 168, 0.45);
-    }
-
+    .fp-item.is-my-table .fp-table::after { border-color: rgba(216, 197, 168, 0.45); }
     .fp-item.is-my-table .fp-table-label { color: #ffffff; }
     .fp-item.is-my-table .fp-table-count { color: var(--gold-lt); }
 
@@ -610,7 +539,7 @@
       z-index: 2;
     }
 
-    /* Architectural Top-Down Chair (Cushion + Curved Backrest facing table) */
+    /* Top-Down Chair */
     .fp-chair {
       position: absolute;
       width: 20px;
@@ -621,7 +550,6 @@
       z-index: 1;
     }
 
-    /* Chair Cushion */
     .fp-chair__seat {
       position: absolute;
       bottom: 0;
@@ -634,7 +562,6 @@
       box-shadow: 0 1px 3px rgba(30, 41, 54, 0.1);
     }
 
-    /* Chair Backrest (outer edge) */
     .fp-chair__back {
       position: absolute;
       top: 0;
@@ -646,25 +573,10 @@
       border: 1px solid #b5a389;
     }
 
-    .fp-chair.is-occupied .fp-chair__seat {
-      background: #e6ecf2;
-      border-color: var(--navy);
-    }
-
-    .fp-chair.is-occupied .fp-chair__back {
-      background: var(--navy);
-      border-color: var(--navy);
-    }
-
-    .fp-item.is-my-table .fp-chair.is-occupied .fp-chair__seat {
-      background: #f5ebd8;
-      border-color: var(--gold-deep);
-    }
-
-    .fp-item.is-my-table .fp-chair.is-occupied .fp-chair__back {
-      background: var(--gold-deep);
-      border-color: var(--gold-deep);
-    }
+    .fp-chair.is-occupied .fp-chair__seat { background: #e6ecf2; border-color: var(--navy); }
+    .fp-chair.is-occupied .fp-chair__back { background: var(--navy); border-color: var(--navy); }
+    .fp-item.is-my-table .fp-chair.is-occupied .fp-chair__seat { background: #f5ebd8; border-color: var(--gold-deep); }
+    .fp-item.is-my-table .fp-chair.is-occupied .fp-chair__back { background: var(--gold-deep); border-color: var(--gold-deep); }
 
     .fp-chair-btn {
       width: 34px;
@@ -684,7 +596,7 @@
       color: #fff;
     }
 
-    /* Architectural Venue Zones */
+    /* Venue Zones */
     .fp-zone {
       border-radius: 10px;
       display: flex;
@@ -703,14 +615,12 @@
       border: 1.5px solid #bfa888;
       border-bottom: 4px solid #9a7239;
       color: #4a3a28;
-      box-shadow: 0 4px 12px rgba(30, 41, 54, 0.08);
     }
 
     .fp-zone--dj {
       background: #233349;
       border: 1.5px solid var(--gold);
       color: #f5efe4;
-      box-shadow: 0 4px 12px rgba(30, 41, 54, 0.16);
     }
 
     .fp-zone--dancefloor {
@@ -743,93 +653,31 @@
       color: var(--gold-deep);
     }
 
-    /* 2-Column Table Cards Grid (List View) */
-    .tables-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      text-align: left;
-    }
-
-    .table-grid-card {
-      appearance: none;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-align: left;
-      transition: border-color 0.2s ease;
-    }
-
-    .table-grid-card:hover { border-color: var(--gold); }
-
-    .table-grid-card.is-my-table {
-      background: var(--navy);
-      border-color: var(--gold);
-    }
-
-    .table-grid-card__name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .table-grid-card__meta {
-      font-size: 12px;
-      color: var(--text-soft);
-    }
-
-    .table-grid-card.is-my-table .table-grid-card__name { color: #fff; }
-    .table-grid-card.is-my-table .table-grid-card__meta { color: var(--gold-lt); }
-
-    /* ===== AUTO LANDSCAPE OPTIMIZATION ===== */
-    @media (orientation: landscape) and (max-height: 540px) {
-      body {
-        padding: 14px 16px 24px;
-        justify-content: flex-start;
-      }
-      .finder-shell {
-        max-width: 100%;
-      }
-      .crest { width: 52px; margin-bottom: 4px; }
-      .title { font-size: 24px; }
-      .subtitle { margin-bottom: 12px; font-size: 13px; }
-      .estate-box { padding: 16px; }
-      .search-form { flex-direction: row; }
-      .search-btn { width: auto; white-space: nowrap; padding: 12px 22px; }
-      .tables-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-
-    /* ===== TABLE GUEST LIST MODAL ===== */
+    /* ===== TABLE MODAL (INSIDE SIDEWAYS OVERLAY) ===== */
     .modal-backdrop {
-      position: fixed;
+      position: absolute;
       inset: 0;
       background: rgba(20, 28, 38, 0.55);
       backdrop-filter: blur(4px);
-      z-index: 100;
+      z-index: 120;
     }
 
     .table-modal {
-      position: fixed;
+      position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: calc(100% - 32px);
-      max-width: 400px;
-      max-height: 82vh;
+      width: min(380px, calc(100% - 32px));
+      max-height: calc(100% - 28px);
       overflow-y: auto;
       background: linear-gradient(165deg, #fcfaf6 0%, #f4ede1 100%);
       border: 1px solid var(--gold-lt);
-      border-radius: 1.5rem;
-      padding: 24px 20px 20px;
-      z-index: 110;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      border-radius: 1.4rem;
+      padding: 20px 18px 18px;
+      z-index: 130;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
       text-align: left;
-            animation: modalReveal 0.22s ease forwards;
+      animation: modalReveal 0.22s ease forwards;
     }
 
     @keyframes modalReveal {
@@ -842,27 +690,27 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
       border-bottom: 1px dashed rgba(191, 163, 122, 0.5);
     }
 
     .table-modal__title {
       font-family: 'DM Medea Display', serif;
-      font-size: 24px;
+      font-size: 22px;
       color: var(--navy);
       line-height: 1.2;
     }
 
     .table-modal__sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--teal);
       margin-top: 2px;
     }
 
     .table-modal__close {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.85);
@@ -876,18 +724,18 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .table-guest-list li {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(207, 217, 227, 0.75);
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text);
     }
 
@@ -899,12 +747,12 @@
     }
 
     .seat-num-badge {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--bg-alt);
       color: var(--navy);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -913,16 +761,20 @@
     }
 
     .table-guest-empty {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-soft);
       text-align: center;
-      padding: 18px 0;
+      padding: 16px 0;
     }
   </style>
 </head>
 <body>
 
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="lang-wrap">
+    <button type="button" class="lang-btn" id="lang-btn">🇬🇧 EN</button>
+  </div>
 
   <main class="finder-shell">
     <img class="crest" src="initials.png" alt="L &amp; L" onerror="this.style.display='none'">
@@ -955,64 +807,50 @@
         <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
         <div id="results-list" class="results-list"></div>
       </div>
-    </section>
 
-    <!-- Interactive Hall Layout -->
-    <section id="plan-section" class="plan-section" hidden>
-      <div id="plan-card" class="plan-card">
-        <div class="plan-top">
-          <div>
-            <h2 class="plan-title" data-ka="დარბაზის განლაგება" data-en="Hall Layout">დარბაზის განლაგება</h2>
-            <p class="plan-hint" data-ka="დააწკაპუნეთ მაგიდას სტუმრების სანახავად" data-en="Tap any table to see its guests">
-              დააწკაპუნეთ მაგიდას სტუმრების სანახავად
-            </p>
-          </div>
-          <div class="plan-controls">
-            <div class="view-switch" role="tablist">
-              <button type="button" id="btn-view-map" class="view-switch__btn is-active" data-ka="რუკა" data-en="Map">რუკა</button>
-              <button type="button" id="btn-view-list" class="view-switch__btn" data-ka="მაგიდები" data-en="Tables">მაგიდები</button>
-            </div>
-            <button type="button" id="btn-rotate-fs" class="fs-btn" aria-label="Rotate" hidden>↻</button>
-            <button type="button" id="btn-fullscreen" class="fs-btn" aria-label="Fullscreen">⛶</button>
-          </div>
-        </div>
-
-        <div class="rotate-hint" data-ka="📱 გადააბრუნეთ ტელეფონი ჰორიზონტალურად უკეთესი ხედისთვის" data-en="📱 Rotate your phone sideways for a wider view">
-          📱 გადააბრუნეთ ტელეფონი ჰორიზონტალურად უკეთესი ხედისთვის
-        </div>
-
-        <!-- Map View -->
-        <div id="plan-map-wrap" class="plan-map-wrap">
-          <div class="plan-zoom-bar">
-            <button type="button" id="zoom-out" class="zoom-btn" aria-label="Zoom out">−</button>
-            <button type="button" id="zoom-reset" class="zoom-btn" aria-label="Fit">⟲</button>
-            <button type="button" id="zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
-          </div>
-          <div id="plan-viewport" class="plan-viewport">
-            <div id="plan-canvas-sizer" class="plan-canvas-sizer">
-              <div id="plan-canvas" class="plan-canvas"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2-Column Tables Grid View -->
-        <div id="plan-list-wrap" class="tables-grid" hidden></div>
-      </div>
+      <!-- Button under search section to open full sideways hall layout -->
+      <button type="button" id="open-map-btn" class="open-map-btn" data-ka="◎ დარბაზის განლაგების ნახვა" data-en="◎ View Full Hall Layout">
+        ◎ დარბაზის განლაგების ნახვა
+      </button>
     </section>
   </main>
 
-  <!-- Table Guests Modal -->
-  <div id="modal-backdrop" class="modal-backdrop" hidden></div>
-  <div id="table-modal" class="table-modal" role="dialog" aria-modal="true" hidden>
-    <div class="table-modal__head">
-      <div>
-        <h3 id="modal-table-title" class="table-modal__title">—</h3>
-        <p id="modal-table-sub" class="table-modal__sub"></p>
+  <!-- Full-Screen Sideways Hall Overlay -->
+  <div id="sideways-overlay" class="sideways-overlay" hidden>
+    <header class="sideways-bar">
+      <div class="sideways-bar__left">
+        <h2 class="sideways-bar__title" data-ka="დარბაზის განლაგება" data-en="Hall Layout">დარბაზის განლაგება</h2>
+        <span class="sideways-bar__hint" data-ka="დააწკაპუნეთ მაგიდას სტუმრების სანახავად" data-en="Tap any table to see its guests">
+          დააწკაპუნეთ მაგიდას სტუმრების სანახავად
+        </span>
       </div>
-      <button type="button" id="modal-close" class="table-modal__close" aria-label="დახურვა">✕</button>
+      <div class="sideways-bar__actions">
+        <button type="button" id="zoom-out" class="zoom-btn" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-reset" class="zoom-btn" aria-label="Fit">⟲</button>
+        <button type="button" id="zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
+        <button type="button" id="close-map-btn" class="close-map-btn" data-ka="✕ დახურვა" data-en="✕ Close">✕ დახურვა</button>
+      </div>
+    </header>
+
+    <div id="plan-viewport" class="plan-viewport">
+      <div id="plan-canvas-sizer" class="plan-canvas-sizer">
+        <div id="plan-canvas" class="plan-canvas"></div>
+      </div>
     </div>
-    <ul id="modal-guest-list" class="table-guest-list"></ul>
-    <p id="modal-guest-empty" class="table-guest-empty" hidden></p>
+
+    <!-- Table Guests Modal (lives inside overlay so it stays sideways too) -->
+    <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+    <div id="table-modal" class="table-modal" role="dialog" aria-modal="true" hidden>
+      <div class="table-modal__head">
+        <div>
+          <h3 id="modal-table-title" class="table-modal__title">—</h3>
+          <p id="modal-table-sub" class="table-modal__sub"></p>
+        </div>
+        <button type="button" id="modal-close" class="table-modal__close" aria-label="დახურვა">✕</button>
+      </div>
+      <ul id="modal-guest-list" class="table-guest-list"></ul>
+      <p id="modal-guest-empty" class="table-guest-empty" hidden></p>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1031,43 +869,35 @@
 
       var TABLE_TYPES = ['round', 'rect', 'banquet', 'main', 'couple', 'chair'];
 
-      var searchForm     = document.getElementById('search-form');
-      var queryInput     = document.getElementById('guest-query');
-      var searchBtn      = document.getElementById('search-btn');
-      var statusMsg      = document.getElementById('status-msg');
-      var resultsList    = document.getElementById('results-list');
-      var langBtn        = document.getElementById('lang-btn');
+      var searchForm      = document.getElementById('search-form');
+      var queryInput      = document.getElementById('guest-query');
+      var searchBtn       = document.getElementById('search-btn');
+      var statusMsg       = document.getElementById('status-msg');
+      var resultsList     = document.getElementById('results-list');
+      var langBtn         = document.getElementById('lang-btn');
 
-      var planSection    = document.getElementById('plan-section');
-      var planCard       = document.getElementById('plan-card');
-      var planMapWrap    = document.getElementById('plan-map-wrap');
-      var planListWrap   = document.getElementById('plan-list-wrap');
-      var btnViewMap     = document.getElementById('btn-view-map');
-      var btnViewList    = document.getElementById('btn-view-list');
-      var btnFullscreen  = document.getElementById('btn-fullscreen');
-      var btnRotateFs    = document.getElementById('btn-rotate-fs');
-      var isRotatedFs    = false;
-      var planViewport   = document.getElementById('plan-viewport');
-      var planSizer      = document.getElementById('plan-canvas-sizer');
-      var planCanvas     = document.getElementById('plan-canvas');
+      var openMapBtn      = document.getElementById('open-map-btn');
+      var closeMapBtn     = document.getElementById('close-map-btn');
+      var sidewaysOverlay = document.getElementById('sideways-overlay');
+      var planViewport    = document.getElementById('plan-viewport');
+      var planSizer       = document.getElementById('plan-canvas-sizer');
+      var planCanvas      = document.getElementById('plan-canvas');
 
-      var modalBackdrop  = document.getElementById('modal-backdrop');
-      var tableModal     = document.getElementById('table-modal');
-      var modalTitle     = document.getElementById('modal-table-title');
-      var modalSub       = document.getElementById('modal-table-sub');
-      var modalList      = document.getElementById('modal-guest-list');
-      var modalEmpty     = document.getElementById('modal-guest-empty');
-      var modalClose     = document.getElementById('modal-close');
+      var modalBackdrop   = document.getElementById('modal-backdrop');
+      var tableModal      = document.getElementById('table-modal');
+      var modalTitle      = document.getElementById('modal-table-title');
+      var modalSub        = document.getElementById('modal-table-sub');
+      var modalList       = document.getElementById('modal-guest-list');
+      var modalEmpty      = document.getElementById('modal-guest-empty');
+      var modalClose      = document.getElementById('modal-close');
 
       var lang = localStorage.getItem('lang') || 'ka';
       var lastResults = [];
       var matchedTableIds = [];
       var matchedGuestNames = [];
       var planData = null;
-      var isFullscreen = false;
 
       var bbox = { minX: 0, minY: 0, width: 800, height: 500 };
-      var baseScale = 1;
       var zoomMult = 1;
 
       var MSG = {
@@ -1080,7 +910,8 @@
           mates: 'თქვენს მაგიდასთან:',
           guestsCount: 'სტუმარი',
           noGuests: 'ამ მაგიდაზე სტუმრები ჯერ არ არის დასმული.',
-          yourTable: 'თქვენი მაგიდა'
+          yourTable: 'თქვენი მაგიდა',
+          noPlan: 'დარბაზის განლაგება ჯერ არ არის შექმნილი.'
         },
         en: {
           searching: 'Searching...',
@@ -1091,7 +922,8 @@
           mates: 'At your table:',
           guestsCount: 'guests',
           noGuests: 'No guests assigned to this table yet.',
-          yourTable: 'Your Table'
+          yourTable: 'Your Table',
+          noPlan: 'The hall layout is not available yet.'
         }
       };
 
@@ -1108,10 +940,6 @@
           langBtn.textContent = lang === 'ka' ? '🇬🇧 EN' : '🇬🇪 ქართ';
         }
         if (lastResults.length) renderResults(lastResults);
-        if (planData && !planSection.hidden) {
-          renderFloorplan();
-          renderTablesGrid();
-        }
       }
 
       if (langBtn) {
@@ -1121,63 +949,6 @@
           applyLang();
         });
       }
-
-      // Fullscreen toggle
-            // Fullscreen toggle
-      btnFullscreen.addEventListener('click', function () {
-        isFullscreen = !isFullscreen;
-        if (!isFullscreen) {
-          isRotatedFs = false;
-          planCard.classList.remove('is-rotated');
-        }
-        planCard.classList.toggle('is-fullscreen', isFullscreen);
-        document.body.classList.toggle('is-fs-open', isFullscreen);
-        btnFullscreen.textContent = isFullscreen ? '✕' : '⛶';
-        if (btnRotateFs) btnRotateFs.hidden = !isFullscreen;
-        zoomMult = 1;
-        setTimeout(applyZoom, 60);
-      });
-
-      // One-tap 90° rotate inside fullscreen
-      if (btnRotateFs) {
-        btnRotateFs.addEventListener('click', function () {
-          isRotatedFs = !isRotatedFs;
-          planCard.classList.toggle('is-rotated', isRotatedFs);
-          zoomMult = 1;
-          setTimeout(applyZoom, 60);
-        });
-      }
-
-
-      // Map / Tables Grid Toggle
-      btnViewMap.addEventListener('click', function () {
-        btnViewMap.classList.add('is-active');
-        btnViewList.classList.remove('is-active');
-        planMapWrap.hidden = false;
-        planListWrap.hidden = true;
-        applyZoom();
-      });
-
-      btnViewList.addEventListener('click', function () {
-        btnViewList.classList.add('is-active');
-        btnViewMap.classList.remove('is-active');
-        planMapWrap.hidden = true;
-        planListWrap.hidden = false;
-      });
-
-      // Zoom Controls
-      document.getElementById('zoom-in').addEventListener('click', function () {
-        zoomMult = Math.min(2.6, zoomMult + 0.35);
-        applyZoom();
-      });
-      document.getElementById('zoom-out').addEventListener('click', function () {
-        zoomMult = Math.max(1, zoomMult - 0.35);
-        applyZoom();
-      });
-      document.getElementById('zoom-reset').addEventListener('click', function () {
-        zoomMult = 1;
-        applyZoom();
-      });
 
       // ===== Search Results =====
       function renderResults(items) {
@@ -1254,7 +1025,6 @@
 
           statusMsg.textContent = '';
           renderResults(items);
-          await loadAndRenderPlan();
         } catch (err) {
           console.error(err);
           statusMsg.textContent = MSG[lang].error;
@@ -1269,6 +1039,50 @@
           runSearch();
         });
       }
+
+      // ===== Open / Close Full-Screen Sideways Map =====
+      async function openSidewaysMap() {
+        if (!planData && sb) {
+          openMapBtn.disabled = true;
+          var res = await sb.rpc('get_public_seating_plan');
+          openMapBtn.disabled = false;
+          if (!res.error && res.data) planData = res.data;
+        }
+
+        if (!planData || !planData.items || planData.items.length === 0) {
+          statusMsg.textContent = MSG[lang].noPlan;
+          return;
+        }
+
+        bbox = computeBoundingBox(planData.items);
+        zoomMult = 1;
+        sidewaysOverlay.hidden = false;
+        document.body.classList.add('is-map-open');
+        renderFloorplan();
+        requestAnimationFrame(applyZoom);
+      }
+
+      function closeSidewaysMap() {
+        closeTableModal();
+        sidewaysOverlay.hidden = true;
+        document.body.classList.remove('is-map-open');
+      }
+
+      openMapBtn.addEventListener('click', openSidewaysMap);
+      closeMapBtn.addEventListener('click', closeSidewaysMap);
+
+      document.getElementById('zoom-in').addEventListener('click', function () {
+        zoomMult = Math.min(2.6, zoomMult + 0.35);
+        applyZoom();
+      });
+      document.getElementById('zoom-out').addEventListener('click', function () {
+        zoomMult = Math.max(0.8, zoomMult - 0.35);
+        applyZoom();
+      });
+      document.getElementById('zoom-reset').addEventListener('click', function () {
+        zoomMult = 1;
+        applyZoom();
+      });
 
       // ===== Floorplan Sizing & Auto-Crop =====
       function getItemDims(item) {
@@ -1310,30 +1124,14 @@
         };
       }
 
-      async function loadAndRenderPlan() {
-        if (!planData && sb) {
-          var res = await sb.rpc('get_public_seating_plan');
-          if (!res.error && res.data) planData = res.data;
-        }
-        if (!planData || !planData.items || planData.items.length === 0) return;
-
-        bbox = computeBoundingBox(planData.items);
-        zoomMult = 1;
-        planSection.hidden = false;
-        renderFloorplan();
-        renderTablesGrid();
-        applyZoom();
-      }
-
       function applyZoom() {
-        if (!planViewport || !planCanvas || !planSizer || planSection.hidden || planMapWrap.hidden) return;
+        if (sidewaysOverlay.hidden) return;
         var vw = planViewport.clientWidth;
-        var vh = isFullscreen ? planViewport.clientHeight : 440;
-        baseScale = isFullscreen
-          ? Math.min(1.25, vw / bbox.width, vh / bbox.height)
-          : Math.min(1, vw / bbox.width);
+        var vh = planViewport.clientHeight;
+        if (!vw || !vh) return;
 
-        var scale = baseScale * zoomMult;
+        var fitScale = Math.min(1.2, (vw - 16) / bbox.width, (vh - 16) / bbox.height);
+        var scale = fitScale * zoomMult;
 
         planCanvas.style.width = bbox.width + 'px';
         planCanvas.style.height = bbox.height + 'px';
@@ -1341,16 +1139,11 @@
 
         planSizer.style.width = Math.round(bbox.width * scale) + 'px';
         planSizer.style.height = Math.round(bbox.height * scale) + 'px';
-
-        if (!isFullscreen) {
-          var fitH = Math.round(bbox.height * baseScale) + 4;
-          planViewport.style.height = (zoomMult > 1 ? Math.max(300, Math.min(440, fitH)) : fitH) + 'px';
-        }
       }
 
       window.addEventListener('resize', applyZoom, { passive: true });
       window.addEventListener('orientationchange', function () {
-        setTimeout(applyZoom, 180);
+        setTimeout(applyZoom, 150);
       });
 
       function getSeatPosAndAngle(type, idx, total, w, h, bodyW) {
@@ -1462,36 +1255,6 @@
         });
       }
 
-      function renderTablesGrid() {
-        planListWrap.innerHTML = '';
-        var tables = (planData.items || []).filter(function (i) {
-          return TABLE_TYPES.indexOf(i.item_type) !== -1;
-        });
-        var assignments = planData.assignments || [];
-
-        tables.forEach(function (tbl) {
-          var tableGuests = assignments.filter(function (a) { return a.table_id === tbl.id; });
-          var isMyTable = matchedTableIds.indexOf(tbl.id) !== -1;
-
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'table-grid-card' + (isMyTable ? ' is-my-table' : '');
-
-          var name = document.createElement('span');
-          name.className = 'table-grid-card__name';
-          name.textContent = (isMyTable ? '★ ' : '') + tbl.label;
-
-          var meta = document.createElement('span');
-          meta.className = 'table-grid-card__meta';
-          meta.textContent = tableGuests.length + ' / ' + (tbl.seat_count || 1) + ' ' + MSG[lang].guestsCount;
-
-          btn.appendChild(name);
-          btn.appendChild(meta);
-          btn.addEventListener('click', function () { openTableModal(tbl, tableGuests); });
-          planListWrap.appendChild(btn);
-        });
-      }
-
       // ===== Table Modal =====
       function openTableModal(item, guests) {
         modalTitle.textContent = item.label;
@@ -1532,7 +1295,10 @@
       modalClose.addEventListener('click', closeTableModal);
       modalBackdrop.addEventListener('click', closeTableModal);
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !tableModal.hidden) closeTableModal();
+        if (e.key === 'Escape') {
+          if (!tableModal.hidden) closeTableModal();
+          else if (!sidewaysOverlay.hidden) closeSidewaysMap();
+        }
       });
 
       applyLang();
