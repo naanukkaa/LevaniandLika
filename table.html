@@ -29,13 +29,14 @@
     :root {
       --bg:        #f2f5f8;
       --bg-alt:    #e6ecf2;
-      --surface:   rgba(252, 249, 244, 0.92);
+      --surface:   rgba(252, 249, 244, 0.95);
       --text:      #1e2936;
       --text-soft: #5c6f82;
       --navy:      #2d4870;
       --navy-h:    #3a5a88;
       --teal:      #5b7f9e;
       --gold:      #bfa37a;
+      --gold-deep: #9a7239;
       --gold-lt:   #d8c5a8;
       --border:    #cfd9e3;
     }
@@ -50,21 +51,21 @@
       min-height: 100svh;
       font-family: 'DM Medea', 'Noto Serif Georgian', serif;
       background:
-        radial-gradient(circle at 18% 12%, rgba(191, 163, 122, 0.16), transparent 46%),
-        radial-gradient(circle at 82% 88%, rgba(91, 127, 158, 0.16), transparent 46%),
+        radial-gradient(circle at 18% 12%, rgba(191, 163, 122, 0.14), transparent 46%),
+        radial-gradient(circle at 82% 88%, rgba(91, 127, 158, 0.14), transparent 46%),
         var(--bg);
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 72px 18px 40px;
+      padding: 68px 16px 54px;
       overflow-x: hidden;
     }
 
-    body.lang-en {
-      font-family: 'Cormorant Garamond', serif;
-    }
+    body.lang-en { font-family: 'Cormorant Garamond', serif; }
+    body.is-fs-open { overflow: hidden; }
+    [hidden] { display: none !important; }
 
     #snow-canvas {
       position: fixed;
@@ -75,7 +76,6 @@
       z-index: 1;
     }
 
-    /* Language Toggle */
     .lang-wrap {
       position: fixed;
       top: 14px;
@@ -85,7 +85,7 @@
 
     .lang-btn {
       border: 1px solid rgba(200, 189, 176, 0.75);
-      background: rgba(252, 249, 244, 0.85);
+      background: rgba(252, 249, 244, 0.9);
       backdrop-filter: blur(8px);
       border-radius: 999px;
       padding: 7px 14px;
@@ -96,30 +96,29 @@
       cursor: pointer;
     }
 
-    /* Main Card */
     .finder-shell {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 480px;
+      max-width: 580px;
       text-align: center;
-      animation: fadeUp 0.7s ease forwards;
+      animation: fadeUp 0.65s ease forwards;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
     }
 
     .crest {
-      width: 96px;
-      margin: 0 auto 12px;
+      width: 84px;
+      margin: 0 auto 10px;
       display: block;
       mix-blend-mode: multiply;
     }
 
     .eyebrow {
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.24em;
       color: var(--teal);
       margin-bottom: 6px;
@@ -133,16 +132,13 @@
       margin-bottom: 8px;
     }
 
-    body.lang-en .title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 34px;
-    }
+    body.lang-en .title { font-family: 'Cormorant Garamond', serif; font-size: 34px; }
 
     .subtitle {
       font-size: 14.5px;
       color: var(--text-soft);
       line-height: 1.6;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .estate-box {
@@ -150,9 +146,9 @@
       background: var(--surface);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 1.75rem;
-      padding: 28px 22px 26px;
-      box-shadow: 0 16px 40px rgba(30, 41, 54, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      border-radius: 1.5rem;
+      padding: 26px 20px 24px;
+      box-shadow: 0 14px 36px rgba(30, 41, 54, 0.06);
     }
 
     .estate-box::before {
@@ -160,7 +156,7 @@
       position: absolute;
       inset: 7px;
       border: 1px solid rgba(191, 163, 122, 0.3);
-      border-radius: 1.35rem;
+      border-radius: 1.15rem;
       pointer-events: none;
     }
 
@@ -183,7 +179,7 @@
     .search-input {
       width: 100%;
       padding: 14px 16px;
-      border-radius: 0.95rem;
+      border-radius: 0.9rem;
       border: 1px solid var(--border);
       background: #fff;
       font-family: inherit;
@@ -211,22 +207,13 @@
       font-weight: 600;
       letter-spacing: 0.05em;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(45, 72, 112, 0.2);
+      box-shadow: 0 8px 20px rgba(45, 72, 112, 0.18);
       transition: background-color 0.2s ease, transform 0.12s ease;
     }
 
-    .search-btn:hover:not(:disabled) {
-      background: var(--navy-h);
-    }
-
-    .search-btn:active:not(:disabled) {
-      transform: scale(0.985);
-    }
-
-    .search-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
+    .search-btn:hover:not(:disabled) { background: var(--navy-h); }
+    .search-btn:active:not(:disabled) { transform: scale(0.985); }
+    .search-btn:disabled { opacity: 0.65; cursor: wait; }
 
     .status-msg {
       position: relative;
@@ -248,18 +235,18 @@
     }
 
     .seat-card {
-      background: linear-gradient(165deg, #ffffff 0%, #f5efe4 100%);
+      background: #fff;
       border: 1px solid var(--gold-lt);
-      border-radius: 1.25rem;
-      padding: 22px 18px;
+      border-radius: 1.15rem;
+      padding: 20px 16px;
       text-align: center;
-      box-shadow: 0 10px 26px rgba(45, 72, 112, 0.08);
-      animation: cardReveal 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      box-shadow: 0 8px 22px rgba(45, 72, 112, 0.06);
+      animation: cardReveal 0.4s ease forwards;
     }
 
     @keyframes cardReveal {
-      from { opacity: 0; transform: translateY(12px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .seat-card__guest {
@@ -272,7 +259,7 @@
     .seat-card__table {
       display: inline-block;
       font-family: 'DM Medea Display', serif;
-      font-size: 30px;
+      font-size: 28px;
       color: var(--navy);
       padding: 6px 20px;
       border-top: 1px solid rgba(191, 163, 122, 0.45);
@@ -280,9 +267,7 @@
       margin-bottom: 8px;
     }
 
-    body.lang-en .seat-card__table {
-      font-family: 'Cormorant Garamond', serif;
-    }
+    body.lang-en .seat-card__table { font-family: 'Cormorant Garamond', serif; }
 
     .seat-card__seat {
       font-size: 13.5px;
@@ -292,20 +277,646 @@
     }
 
     .seat-card__mates {
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
       border-top: 1px dashed rgba(191, 163, 122, 0.45);
       font-size: 13px;
       color: var(--text-soft);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     .seat-card__mates strong {
       display: block;
       color: var(--navy);
       font-size: 12px;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
+    }
+
+    /* ===== ARCHITECTURAL FLOORPLAN CARD ===== */
+    .plan-section {
+      margin-top: 22px;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .plan-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 18px 14px 16px;
+      box-shadow: 0 14px 36px rgba(30, 41, 54, 0.06);
+    }
+
+    body.is-fs-open .lang-wrap {
+      display: none;
+    }
+
+    /* True Fullscreen Mode */
+    .plan-card.is-fullscreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 90;
+      border-radius: 0;
+      border: none;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      background: #faf8f4;
+    }
+
+    /* 90-degree rotated fullscreen (for guests with rotation lock on) */
+    .plan-card.is-fullscreen.is-rotated {
+      top: 50%;
+      left: 50%;
+      width: 100dvh;
+      height: 100vw;
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .plan-card.is-fullscreen .plan-map-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .plan-card.is-fullscreen .plan-viewport {
+      flex: 1;
+      height: auto !important;
+    }
+
+
+    .plan-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px 12px;
+    }
+
+    .plan-title {
+      font-family: 'DM Medea Display', serif;
+      font-size: 20px;
+      color: var(--navy);
+      text-align: left;
+    }
+
+    .plan-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+      text-align: left;
+    }
+
+    .plan-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .view-switch__btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .view-switch__btn.is-active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(30, 41, 54, 0.08);
+    }
+
+    .fs-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fs-btn:hover { border-color: var(--gold); }
+
+    /* Portrait Rotate Hint */
+    .rotate-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(45, 72, 112, 0.06);
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    @media (orientation: landscape), (min-width: 700px) {
+      .rotate-hint { display: none; }
+    }
+
+    /* Map Viewport + Floating Zoom */
+    .plan-map-wrap {
+      position: relative;
+    }
+
+    .plan-zoom-bar {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 15;
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: 0 4px 14px rgba(30, 41, 54, 0.1);
+    }
+
+    .zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover { background: var(--bg-alt); }
+
+    .plan-viewport {
+      position: relative;
+      width: 100%;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 1.1rem;
+      border: 1px solid rgba(191, 163, 122, 0.45);
+      background-color: #faf8f4;
+      background-image:
+        linear-gradient(to right, rgba(45, 72, 112, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 72, 112, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .plan-canvas-sizer {
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .plan-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+    }
+
+    /* ===== DETAILED TOP-DOWN TABLES & CHAIRS ===== */
+    .fp-item {
+      position: absolute;
+      user-select: none;
+    }
+
+    .fp-table {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f5f0e6 100%);
+      border: 1.5px solid #b5a389;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      cursor: pointer;
+      box-shadow:
+        0 6px 16px rgba(30, 41, 54, 0.1),
+        0 1px 3px rgba(30, 41, 54, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Inner linen tablecloth stitching ring */
+    .fp-table::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(191, 163, 122, 0.4);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .fp-table:hover {
+      border-color: var(--navy);
+      box-shadow: 0 10px 22px rgba(45, 72, 112, 0.18);
+    }
+
+    .fp-item--round .fp-table {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+    }
+
+    .fp-item--rect .fp-table { height: 70px; border-radius: 10px; }
+    .fp-item--banquet .fp-table { height: 62px; border-radius: 8px; }
+
+    .fp-item--main .fp-table,
+    .fp-item--couple .fp-table {
+      height: 64px;
+      border-radius: 10px;
+      border-color: var(--gold-deep);
+      background: linear-gradient(160deg, #fffdf9, #f2e6d0);
+    }
+
+    /* Highlighted Guest's Own Table (Editorial Deep Navy + Gold) */
+    .fp-item.is-my-table { z-index: 8; }
+
+    .fp-item.is-my-table .fp-table {
+      background: linear-gradient(155deg, #2d4870 0%, #1e3352 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(45, 72, 112, 0.35);
+    }
+
+    .fp-item.is-my-table .fp-table::after {
+      border-color: rgba(216, 197, 168, 0.45);
+    }
+
+    .fp-item.is-my-table .fp-table-label { color: #ffffff; }
+    .fp-item.is-my-table .fp-table-count { color: var(--gold-lt); }
+
+    .my-table-pin {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold-deep);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(30, 41, 54, 0.22);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .fp-table-label {
+      font-family: 'DM Medea Display', 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      position: relative;
+      z-index: 2;
+    }
+
+    .fp-table-count {
+      font-size: 10.5px;
+      color: var(--text-soft);
+      margin-top: 2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Architectural Top-Down Chair (Cushion + Curved Backrest facing table) */
+    .fp-chair {
+      position: absolute;
+      width: 20px;
+      height: 18px;
+      margin-left: -10px;
+      margin-top: -9px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Chair Cushion */
+    .fp-chair__seat {
+      position: absolute;
+      bottom: 0;
+      left: 2px;
+      width: 16px;
+      height: 13px;
+      border-radius: 3px 3px 4px 4px;
+      background: #ffffff;
+      border: 1.2px solid #c2b49d;
+      box-shadow: 0 1px 3px rgba(30, 41, 54, 0.1);
+    }
+
+    /* Chair Backrest (outer edge) */
+    .fp-chair__back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 5px;
+      border-radius: 4px 4px 1px 1px;
+      background: #d8ccb8;
+      border: 1px solid #b5a389;
+    }
+
+    .fp-chair.is-occupied .fp-chair__seat {
+      background: #e6ecf2;
+      border-color: var(--navy);
+    }
+
+    .fp-chair.is-occupied .fp-chair__back {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .fp-item.is-my-table .fp-chair.is-occupied .fp-chair__seat {
+      background: #f5ebd8;
+      border-color: var(--gold-deep);
+    }
+
+    .fp-item.is-my-table .fp-chair.is-occupied .fp-chair__back {
+      background: var(--gold-deep);
+      border-color: var(--gold-deep);
+    }
+
+    .fp-chair-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fp-item.is-my-table .fp-chair-btn {
+      background: var(--navy);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Architectural Venue Zones */
+    .fp-zone {
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-align: center;
+      padding: 8px;
+      pointer-events: none;
+    }
+
+    .fp-zone--stage {
+      background: linear-gradient(180deg, #efe8dc 0%, #e5dac8 100%);
+      border: 1.5px solid #bfa888;
+      border-bottom: 4px solid #9a7239;
+      color: #4a3a28;
+      box-shadow: 0 4px 12px rgba(30, 41, 54, 0.08);
+    }
+
+    .fp-zone--dj {
+      background: #233349;
+      border: 1.5px solid var(--gold);
+      color: #f5efe4;
+      box-shadow: 0 4px 12px rgba(30, 41, 54, 0.16);
+    }
+
+    .fp-zone--dancefloor {
+      background-color: #f8f5ef;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(191, 163, 122, 0.11) 0, rgba(191, 163, 122, 0.11) 14px, transparent 14px, transparent 28px),
+        repeating-linear-gradient(-45deg, rgba(191, 163, 122, 0.11) 0, rgba(191, 163, 122, 0.11) 14px, transparent 14px, transparent 28px);
+      border: 1.5px solid rgba(191, 163, 122, 0.55);
+      color: var(--gold-deep);
+    }
+
+    .fp-zone--entrance {
+      background: #edf2f6;
+      border: 1.5px solid var(--teal);
+      border-top: 3px double var(--navy);
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .fp-zone--zone {
+      background: rgba(91, 127, 158, 0.06);
+      border: 1.5px dashed rgba(91, 127, 158, 0.45);
+      color: var(--teal);
+    }
+
+    .fp-zone--circle {
+      border-radius: 50%;
+      background: rgba(191, 163, 122, 0.08);
+      border: 1.5px dashed rgba(191, 163, 122, 0.55);
+      color: var(--gold-deep);
+    }
+
+    /* 2-Column Table Cards Grid (List View) */
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+
+    .table-grid-card {
+      appearance: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      transition: border-color 0.2s ease;
+    }
+
+    .table-grid-card:hover { border-color: var(--gold); }
+
+    .table-grid-card.is-my-table {
+      background: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .table-grid-card__name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .table-grid-card__meta {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .table-grid-card.is-my-table .table-grid-card__name { color: #fff; }
+    .table-grid-card.is-my-table .table-grid-card__meta { color: var(--gold-lt); }
+
+    /* ===== AUTO LANDSCAPE OPTIMIZATION ===== */
+    @media (orientation: landscape) and (max-height: 540px) {
+      body {
+        padding: 14px 16px 24px;
+        justify-content: flex-start;
+      }
+      .finder-shell {
+        max-width: 100%;
+      }
+      .crest { width: 52px; margin-bottom: 4px; }
+      .title { font-size: 24px; }
+      .subtitle { margin-bottom: 12px; font-size: 13px; }
+      .estate-box { padding: 16px; }
+      .search-form { flex-direction: row; }
+      .search-btn { width: auto; white-space: nowrap; padding: 12px 22px; }
+      .tables-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* ===== TABLE GUEST LIST MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 38, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+    }
+
+    .table-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 32px);
+      max-width: 400px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #fcfaf6 0%, #f4ede1 100%);
+      border: 1px solid var(--gold-lt);
+      border-radius: 1.5rem;
+      padding: 24px 20px 20px;
+      z-index: 110;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      text-align: left;
+            animation: modalReveal 0.22s ease forwards;
+    }
+
+    @keyframes modalReveal {
+      from { opacity: 0; transform: translate(-50%, -46%) scale(0.97); }
+      to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .table-modal__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(191, 163, 122, 0.5);
+    }
+
+    .table-modal__title {
+      font-family: 'DM Medea Display', serif;
+      font-size: 24px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .table-modal__sub {
+      font-size: 12.5px;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    .table-modal__close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .table-guest-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .table-guest-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(207, 217, 227, 0.75);
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .table-guest-list li.is-me {
+      background: #fff7e6;
+      border-color: var(--gold);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .seat-num-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .table-guest-empty {
+      font-size: 14px;
+      color: var(--text-soft);
+      text-align: center;
+      padding: 18px 0;
     }
   </style>
 </head>
@@ -345,7 +956,64 @@
         <div id="results-list" class="results-list"></div>
       </div>
     </section>
+
+    <!-- Interactive Hall Layout -->
+    <section id="plan-section" class="plan-section" hidden>
+      <div id="plan-card" class="plan-card">
+        <div class="plan-top">
+          <div>
+            <h2 class="plan-title" data-ka="დარბაზის განლაგება" data-en="Hall Layout">დარბაზის განლაგება</h2>
+            <p class="plan-hint" data-ka="დააწკაპუნეთ მაგიდას სტუმრების სანახავად" data-en="Tap any table to see its guests">
+              დააწკაპუნეთ მაგიდას სტუმრების სანახავად
+            </p>
+          </div>
+          <div class="plan-controls">
+            <div class="view-switch" role="tablist">
+              <button type="button" id="btn-view-map" class="view-switch__btn is-active" data-ka="რუკა" data-en="Map">რუკა</button>
+              <button type="button" id="btn-view-list" class="view-switch__btn" data-ka="მაგიდები" data-en="Tables">მაგიდები</button>
+            </div>
+            <button type="button" id="btn-rotate-fs" class="fs-btn" aria-label="Rotate" hidden>↻</button>
+            <button type="button" id="btn-fullscreen" class="fs-btn" aria-label="Fullscreen">⛶</button>
+          </div>
+        </div>
+
+        <div class="rotate-hint" data-ka="📱 გადააბრუნეთ ტელეფონი ჰორიზონტალურად უკეთესი ხედისთვის" data-en="📱 Rotate your phone sideways for a wider view">
+          📱 გადააბრუნეთ ტელეფონი ჰორიზონტალურად უკეთესი ხედისთვის
+        </div>
+
+        <!-- Map View -->
+        <div id="plan-map-wrap" class="plan-map-wrap">
+          <div class="plan-zoom-bar">
+            <button type="button" id="zoom-out" class="zoom-btn" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-reset" class="zoom-btn" aria-label="Fit">⟲</button>
+            <button type="button" id="zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
+          </div>
+          <div id="plan-viewport" class="plan-viewport">
+            <div id="plan-canvas-sizer" class="plan-canvas-sizer">
+              <div id="plan-canvas" class="plan-canvas"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Tables Grid View -->
+        <div id="plan-list-wrap" class="tables-grid" hidden></div>
+      </div>
+    </section>
   </main>
+
+  <!-- Table Guests Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+  <div id="table-modal" class="table-modal" role="dialog" aria-modal="true" hidden>
+    <div class="table-modal__head">
+      <div>
+        <h3 id="modal-table-title" class="table-modal__title">—</h3>
+        <p id="modal-table-sub" class="table-modal__sub"></p>
+      </div>
+      <button type="button" id="modal-close" class="table-modal__close" aria-label="დახურვა">✕</button>
+    </div>
+    <ul id="modal-guest-list" class="table-guest-list"></ul>
+    <p id="modal-guest-empty" class="table-guest-empty" hidden></p>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -361,15 +1029,46 @@
           })
         : null;
 
-      var searchForm  = document.getElementById('search-form');
-      var queryInput  = document.getElementById('guest-query');
-      var searchBtn   = document.getElementById('search-btn');
-      var statusMsg   = document.getElementById('status-msg');
-      var resultsList = document.getElementById('results-list');
-      var langBtn     = document.getElementById('lang-btn');
+      var TABLE_TYPES = ['round', 'rect', 'banquet', 'main', 'couple', 'chair'];
+
+      var searchForm     = document.getElementById('search-form');
+      var queryInput     = document.getElementById('guest-query');
+      var searchBtn      = document.getElementById('search-btn');
+      var statusMsg      = document.getElementById('status-msg');
+      var resultsList    = document.getElementById('results-list');
+      var langBtn        = document.getElementById('lang-btn');
+
+      var planSection    = document.getElementById('plan-section');
+      var planCard       = document.getElementById('plan-card');
+      var planMapWrap    = document.getElementById('plan-map-wrap');
+      var planListWrap   = document.getElementById('plan-list-wrap');
+      var btnViewMap     = document.getElementById('btn-view-map');
+      var btnViewList    = document.getElementById('btn-view-list');
+      var btnFullscreen  = document.getElementById('btn-fullscreen');
+      var btnRotateFs    = document.getElementById('btn-rotate-fs');
+      var isRotatedFs    = false;
+      var planViewport   = document.getElementById('plan-viewport');
+      var planSizer      = document.getElementById('plan-canvas-sizer');
+      var planCanvas     = document.getElementById('plan-canvas');
+
+      var modalBackdrop  = document.getElementById('modal-backdrop');
+      var tableModal     = document.getElementById('table-modal');
+      var modalTitle     = document.getElementById('modal-table-title');
+      var modalSub       = document.getElementById('modal-table-sub');
+      var modalList      = document.getElementById('modal-guest-list');
+      var modalEmpty     = document.getElementById('modal-guest-empty');
+      var modalClose     = document.getElementById('modal-close');
 
       var lang = localStorage.getItem('lang') || 'ka';
       var lastResults = [];
+      var matchedTableIds = [];
+      var matchedGuestNames = [];
+      var planData = null;
+      var isFullscreen = false;
+
+      var bbox = { minX: 0, minY: 0, width: 800, height: 500 };
+      var baseScale = 1;
+      var zoomMult = 1;
 
       var MSG = {
         ka: {
@@ -378,7 +1077,10 @@
           empty: 'სახელი ვერ მოიძებნა. სცადეთ მხოლოდ სახელი ან გვარი.',
           error: 'ძიება ვერ მოხერხდა. სცადეთ თავიდან.',
           seat: 'სკამი #',
-          mates: 'თქვენს მაგიდასთან:'
+          mates: 'თქვენს მაგიდასთან:',
+          guestsCount: 'სტუმარი',
+          noGuests: 'ამ მაგიდაზე სტუმრები ჯერ არ არის დასმული.',
+          yourTable: 'თქვენი მაგიდა'
         },
         en: {
           searching: 'Searching...',
@@ -386,7 +1088,10 @@
           empty: 'Name not found. Try searching by first or last name only.',
           error: 'Search failed. Please try again.',
           seat: 'Seat #',
-          mates: 'At your table:'
+          mates: 'At your table:',
+          guestsCount: 'guests',
+          noGuests: 'No guests assigned to this table yet.',
+          yourTable: 'Your Table'
         }
       };
 
@@ -403,6 +1108,10 @@
           langBtn.textContent = lang === 'ka' ? '🇬🇧 EN' : '🇬🇪 ქართ';
         }
         if (lastResults.length) renderResults(lastResults);
+        if (planData && !planSection.hidden) {
+          renderFloorplan();
+          renderTablesGrid();
+        }
       }
 
       if (langBtn) {
@@ -413,6 +1122,64 @@
         });
       }
 
+      // Fullscreen toggle
+            // Fullscreen toggle
+      btnFullscreen.addEventListener('click', function () {
+        isFullscreen = !isFullscreen;
+        if (!isFullscreen) {
+          isRotatedFs = false;
+          planCard.classList.remove('is-rotated');
+        }
+        planCard.classList.toggle('is-fullscreen', isFullscreen);
+        document.body.classList.toggle('is-fs-open', isFullscreen);
+        btnFullscreen.textContent = isFullscreen ? '✕' : '⛶';
+        if (btnRotateFs) btnRotateFs.hidden = !isFullscreen;
+        zoomMult = 1;
+        setTimeout(applyZoom, 60);
+      });
+
+      // One-tap 90° rotate inside fullscreen
+      if (btnRotateFs) {
+        btnRotateFs.addEventListener('click', function () {
+          isRotatedFs = !isRotatedFs;
+          planCard.classList.toggle('is-rotated', isRotatedFs);
+          zoomMult = 1;
+          setTimeout(applyZoom, 60);
+        });
+      }
+
+
+      // Map / Tables Grid Toggle
+      btnViewMap.addEventListener('click', function () {
+        btnViewMap.classList.add('is-active');
+        btnViewList.classList.remove('is-active');
+        planMapWrap.hidden = false;
+        planListWrap.hidden = true;
+        applyZoom();
+      });
+
+      btnViewList.addEventListener('click', function () {
+        btnViewList.classList.add('is-active');
+        btnViewMap.classList.remove('is-active');
+        planMapWrap.hidden = true;
+        planListWrap.hidden = false;
+      });
+
+      // Zoom Controls
+      document.getElementById('zoom-in').addEventListener('click', function () {
+        zoomMult = Math.min(2.6, zoomMult + 0.35);
+        applyZoom();
+      });
+      document.getElementById('zoom-out').addEventListener('click', function () {
+        zoomMult = Math.max(1, zoomMult - 0.35);
+        applyZoom();
+      });
+      document.getElementById('zoom-reset').addEventListener('click', function () {
+        zoomMult = 1;
+        applyZoom();
+      });
+
+      // ===== Search Results =====
       function renderResults(items) {
         resultsList.innerHTML = '';
         items.forEach(function (item) {
@@ -438,13 +1205,10 @@
           if (Array.isArray(item.tablemates) && item.tablemates.length > 0) {
             var mates = document.createElement('div');
             mates.className = 'seat-card__mates';
-
             var strong = document.createElement('strong');
             strong.textContent = MSG[lang].mates;
-
             var names = document.createElement('span');
             names.textContent = item.tablemates.join(', ');
-
             mates.appendChild(strong);
             mates.appendChild(names);
             card.appendChild(mates);
@@ -458,12 +1222,13 @@
         var q = queryInput.value.trim();
         resultsList.innerHTML = '';
         lastResults = [];
+        matchedTableIds = [];
+        matchedGuestNames = [];
 
         if (q.length < 2) {
           statusMsg.textContent = MSG[lang].short;
           return;
         }
-
         if (!sb) {
           statusMsg.textContent = MSG[lang].error;
           return;
@@ -484,8 +1249,12 @@
             return;
           }
 
+          matchedTableIds = items.map(function (i) { return i.table_id; });
+          matchedGuestNames = items.map(function (i) { return i.guest_name; });
+
           statusMsg.textContent = '';
           renderResults(items);
+          await loadAndRenderPlan();
         } catch (err) {
           console.error(err);
           statusMsg.textContent = MSG[lang].error;
@@ -500,6 +1269,271 @@
           runSearch();
         });
       }
+
+      // ===== Floorplan Sizing & Auto-Crop =====
+      function getItemDims(item) {
+        if (item.item_type === 'chair') return { w: 36, h: 36, bodyW: 36 };
+        if (item.item_type === 'round') return { w: 196, h: 196, bodyW: 112 };
+        if (item.item_type === 'rect' || item.item_type === 'banquet') {
+          var perSide = Math.max(2, Math.ceil((item.seat_count || 8) / 2));
+          var bodyW = Math.max(item.item_type === 'banquet' ? 200 : 130, perSide * 38 + 20);
+          return { w: bodyW + 30, h: 152, bodyW: bodyW };
+        }
+        if (item.item_type === 'main' || item.item_type === 'couple') {
+          var bodyM = Math.max(item.item_type === 'couple' ? 116 : 170, (item.seat_count || 4) * 40 + 24);
+          return { w: bodyM + 24, h: 120, bodyW: bodyM };
+        }
+        var defs = {
+          stage: { w: 220, h: 72 }, dj: { w: 110, h: 64 },
+          dancefloor: { w: 220, h: 140 }, entrance: { w: 150, h: 48 },
+          zone: { w: 180, h: 120 }, circle: { w: 140, h: 140 }
+        };
+        var d = defs[item.item_type] || { w: 160, h: 100 };
+        return { w: item.width || d.w, h: item.height || d.h, bodyW: item.width || d.w };
+      }
+
+      function computeBoundingBox(items) {
+        var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        items.forEach(function (item) {
+          var dims = getItemDims(item);
+          minX = Math.min(minX, item.x);
+          minY = Math.min(minY, item.y);
+          maxX = Math.max(maxX, item.x + dims.w);
+          maxY = Math.max(maxY, item.y + dims.h);
+        });
+        var pad = 42;
+        return {
+          minX: Math.max(0, minX - pad),
+          minY: Math.max(0, minY - pad - 20),
+          width: Math.max(320, (maxX - minX) + pad * 2),
+          height: Math.max(260, (maxY - minY) + pad * 2 + 20)
+        };
+      }
+
+      async function loadAndRenderPlan() {
+        if (!planData && sb) {
+          var res = await sb.rpc('get_public_seating_plan');
+          if (!res.error && res.data) planData = res.data;
+        }
+        if (!planData || !planData.items || planData.items.length === 0) return;
+
+        bbox = computeBoundingBox(planData.items);
+        zoomMult = 1;
+        planSection.hidden = false;
+        renderFloorplan();
+        renderTablesGrid();
+        applyZoom();
+      }
+
+      function applyZoom() {
+        if (!planViewport || !planCanvas || !planSizer || planSection.hidden || planMapWrap.hidden) return;
+        var vw = planViewport.clientWidth;
+        var vh = isFullscreen ? planViewport.clientHeight : 440;
+        baseScale = isFullscreen
+          ? Math.min(1.25, vw / bbox.width, vh / bbox.height)
+          : Math.min(1, vw / bbox.width);
+
+        var scale = baseScale * zoomMult;
+
+        planCanvas.style.width = bbox.width + 'px';
+        planCanvas.style.height = bbox.height + 'px';
+        planCanvas.style.transform = 'scale(' + scale + ')';
+
+        planSizer.style.width = Math.round(bbox.width * scale) + 'px';
+        planSizer.style.height = Math.round(bbox.height * scale) + 'px';
+
+        if (!isFullscreen) {
+          var fitH = Math.round(bbox.height * baseScale) + 4;
+          planViewport.style.height = (zoomMult > 1 ? Math.max(300, Math.min(440, fitH)) : fitH) + 'px';
+        }
+      }
+
+      window.addEventListener('resize', applyZoom, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(applyZoom, 180);
+      });
+
+      function getSeatPosAndAngle(type, idx, total, w, h, bodyW) {
+        if (type === 'round') {
+          var angle = ((2 * Math.PI) / total) * (idx - 1) - Math.PI / 2;
+          return {
+            x: w / 2 + Math.cos(angle) * 74,
+            y: h / 2 + Math.sin(angle) * 74,
+            deg: (angle * 180 / Math.PI) + 90
+          };
+        }
+        if (type === 'main' || type === 'couple') {
+          var stepM = bodyW / (total + 1);
+          return { x: (w - bodyW) / 2 + stepM * idx, y: 18, deg: 0 };
+        }
+        var topCount = Math.ceil(total / 2);
+        var isTop = idx <= topCount;
+        var rowCount = isTop ? topCount : (total - topCount);
+        var posInRow = isTop ? idx : (idx - topCount);
+        var stepR = bodyW / (rowCount + 1);
+        return {
+          x: (w - bodyW) / 2 + stepR * posInRow,
+          y: isTop ? 18 : h - 18,
+          deg: isTop ? 0 : 180
+        };
+      }
+
+      function renderFloorplan() {
+        planCanvas.innerHTML = '';
+        var items = planData.items || [];
+        var assignments = planData.assignments || [];
+
+        items.forEach(function (item) {
+          var dims = getItemDims(item);
+          var isMyTable = matchedTableIds.indexOf(item.id) !== -1;
+          var wrap = document.createElement('div');
+          wrap.className = 'fp-item fp-item--' + item.item_type + (isMyTable ? ' is-my-table' : '');
+          wrap.style.left = (item.x - bbox.minX) + 'px';
+          wrap.style.top = (item.y - bbox.minY) + 'px';
+          wrap.style.width = dims.w + 'px';
+          wrap.style.height = dims.h + 'px';
+          wrap.style.transform = 'rotate(' + (item.rotation || 0) + 'deg)';
+
+          var tableGuests = assignments.filter(function (a) { return a.table_id === item.id; });
+
+          if (isMyTable) {
+            var pin = document.createElement('div');
+            pin.className = 'my-table-pin';
+            pin.textContent = '★ ' + MSG[lang].yourTable;
+            wrap.appendChild(pin);
+          }
+
+          if (item.item_type === 'chair') {
+            var cBtn = document.createElement('button');
+            cBtn.type = 'button';
+            cBtn.className = 'fp-chair-btn';
+            cBtn.textContent = '◎';
+            cBtn.addEventListener('click', function () { openTableModal(item, tableGuests); });
+            wrap.appendChild(cBtn);
+          } else if (TABLE_TYPES.indexOf(item.item_type) !== -1) {
+            var seats = item.seat_count || 0;
+            var body = document.createElement('button');
+            body.type = 'button';
+            body.className = 'fp-table';
+            if (item.item_type !== 'round') body.style.width = dims.bodyW + 'px';
+            body.addEventListener('click', function () { openTableModal(item, tableGuests); });
+
+            var lbl = document.createElement('div');
+            lbl.className = 'fp-table-label';
+            lbl.textContent = item.label;
+
+            var cnt = document.createElement('div');
+            cnt.className = 'fp-table-count';
+            cnt.textContent = tableGuests.length + ' / ' + seats;
+
+            body.appendChild(lbl);
+            body.appendChild(cnt);
+            wrap.appendChild(body);
+
+            for (var s = 1; s <= seats; s++) {
+              var pos = getSeatPosAndAngle(item.item_type, s, seats, dims.w, dims.h, dims.bodyW);
+              var occupied = tableGuests.some(function (g) { return g.seat_index === s; });
+
+              var chair = document.createElement('span');
+              chair.className = 'fp-chair' + (occupied ? ' is-occupied' : '');
+              chair.style.left = pos.x + 'px';
+              chair.style.top = pos.y + 'px';
+              chair.style.transform = 'rotate(' + pos.deg + 'deg)';
+
+              var back = document.createElement('span');
+              back.className = 'fp-chair__back';
+              var seatEl = document.createElement('span');
+              seatEl.className = 'fp-chair__seat';
+
+              chair.appendChild(back);
+              chair.appendChild(seatEl);
+              wrap.appendChild(chair);
+            }
+          } else {
+            var zone = document.createElement('div');
+            zone.className = 'fp-zone fp-zone--' + item.item_type;
+            zone.style.width = dims.w + 'px';
+            zone.style.height = dims.h + 'px';
+            zone.textContent = item.label;
+            wrap.appendChild(zone);
+          }
+
+          planCanvas.appendChild(wrap);
+        });
+      }
+
+      function renderTablesGrid() {
+        planListWrap.innerHTML = '';
+        var tables = (planData.items || []).filter(function (i) {
+          return TABLE_TYPES.indexOf(i.item_type) !== -1;
+        });
+        var assignments = planData.assignments || [];
+
+        tables.forEach(function (tbl) {
+          var tableGuests = assignments.filter(function (a) { return a.table_id === tbl.id; });
+          var isMyTable = matchedTableIds.indexOf(tbl.id) !== -1;
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'table-grid-card' + (isMyTable ? ' is-my-table' : '');
+
+          var name = document.createElement('span');
+          name.className = 'table-grid-card__name';
+          name.textContent = (isMyTable ? '★ ' : '') + tbl.label;
+
+          var meta = document.createElement('span');
+          meta.className = 'table-grid-card__meta';
+          meta.textContent = tableGuests.length + ' / ' + (tbl.seat_count || 1) + ' ' + MSG[lang].guestsCount;
+
+          btn.appendChild(name);
+          btn.appendChild(meta);
+          btn.addEventListener('click', function () { openTableModal(tbl, tableGuests); });
+          planListWrap.appendChild(btn);
+        });
+      }
+
+      // ===== Table Modal =====
+      function openTableModal(item, guests) {
+        modalTitle.textContent = item.label;
+        modalSub.textContent = guests.length + ' / ' + (item.seat_count || 1) + ' ' + MSG[lang].guestsCount;
+        modalList.innerHTML = '';
+
+        if (!guests.length) {
+          modalEmpty.textContent = MSG[lang].noGuests;
+          modalEmpty.hidden = false;
+        } else {
+          modalEmpty.hidden = true;
+          guests.slice().sort(function (a, b) { return a.seat_index - b.seat_index; }).forEach(function (g) {
+            var li = document.createElement('li');
+            if (matchedGuestNames.indexOf(g.guest_name) !== -1) li.className = 'is-me';
+
+            var badge = document.createElement('span');
+            badge.className = 'seat-num-badge';
+            badge.textContent = String(g.seat_index);
+
+            var name = document.createElement('span');
+            name.textContent = g.guest_name;
+
+            li.appendChild(badge);
+            li.appendChild(name);
+            modalList.appendChild(li);
+          });
+        }
+
+        tableModal.hidden = false;
+        modalBackdrop.hidden = false;
+      }
+
+      function closeTableModal() {
+        tableModal.hidden = true;
+        modalBackdrop.hidden = true;
+      }
+
+      modalClose.addEventListener('click', closeTableModal);
+      modalBackdrop.addEventListener('click', closeTableModal);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !tableModal.hidden) closeTableModal();
+      });
 
       applyLang();
 
